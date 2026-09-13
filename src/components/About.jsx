@@ -45,7 +45,7 @@ export default function About() {
     <section id="about" className="relative py-24 md:py-32 border-t border-border-primary/40 px-4 md:px-8">
       <div className="max-w-5xl mx-auto">
 
-        <div className="text-left mb-16">
+        <div data-reveal="fade-up" className="text-left mb-16">
           <div className="flex items-center gap-3 mb-4">
             <div className="section-line"></div>
             <span className="text-text-ghost font-medium tracking-[0.2em] uppercase text-[10px]">Profile Overview</span>
@@ -59,7 +59,7 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
 
           {/* Card 2: Main Biography (3 Columns) */}
-          <div className="bento-card md:col-span-3 md:order-1 flex flex-col justify-between hover:border-indigo-500/20 hover:shadow-[0_0_30px_rgba(99,102,241,0.04)]">
+          <div data-reveal="fade-up" data-delay="50" className="bento-card md:col-span-3 md:order-1 flex flex-col justify-between hover:border-indigo-500/20 hover:shadow-[0_0_30px_rgba(99,102,241,0.04)]">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-text-ghost">Biography</span>
               <h3 className="text-xl font-bold text-text-primary mt-2 mb-6">
@@ -75,24 +75,24 @@ export default function About() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-border-primary">
-              <div>
-                <p className="text-lg font-bold text-text-primary">Sukkur IBA</p>
-                <p className="text-[10px] text-text-dim uppercase tracking-[0.15em]">Education</p>
+            <div className="flex flex-row items-start justify-between sm:grid sm:grid-cols-3 gap-2 sm:gap-4 mt-8 pt-6 border-t border-border-primary max-w-full px-2 sm:px-0">
+              <div className="min-w-0">
+                <p className="text-xs sm:text-base md:text-lg font-bold text-text-primary whitespace-nowrap">Sukkur IBA</p>
+                <p className="text-[9px] sm:text-[10px] text-text-dim uppercase tracking-wider sm:tracking-[0.15em] whitespace-nowrap">Education</p>
               </div>
-              <div>
-                <p className="text-lg font-bold text-text-primary">Full Stack-AI/ML</p>
-                <p className="text-[10px] text-text-dim uppercase tracking-[0.15em]">Expertise</p>
+              <div className="min-w-0 text-center sm:text-left">
+                <p className="text-xs sm:text-base md:text-lg font-bold text-text-primary whitespace-nowrap">Full Stack-AI/ML</p>
+                <p className="text-[9px] sm:text-[10px] text-text-dim uppercase tracking-wider sm:tracking-[0.15em] whitespace-nowrap">Expertise</p>
               </div>
-              <div>
-                <p className="text-lg font-bold text-text-primary">08+</p>
-                <p className="text-[10px] text-text-dim uppercase tracking-[0.15em]">Projects</p>
+              <div className="min-w-0 text-right sm:text-left">
+                <p className="text-xs sm:text-base md:text-lg font-bold text-text-primary whitespace-nowrap">08+</p>
+                <p className="text-[9px] sm:text-[10px] text-text-dim uppercase tracking-wider sm:tracking-[0.15em] whitespace-nowrap">Projects</p>
               </div>
             </div>
           </div>
 
           {/* Card 3: Full-Stack Architecture (2 Columns) */}
-          <div className="bento-card md:col-span-2 md:order-2 hover:border-cyan-500/20 hover:shadow-[0_0_30px_rgba(6,182,212,0.04)]">
+          <div data-reveal="fade-left" data-delay="100" className="bento-card md:col-span-2 md:order-2 hover:border-cyan-500/20 hover:shadow-[0_0_30px_rgba(6,182,212,0.04)]">
             <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-text-ghost">Core Stack</span>
             <h3 className="text-xl font-bold text-text-primary mt-2 mb-6">Full-Stack Architecture</h3>
 
@@ -164,7 +164,7 @@ export default function About() {
           </div>
 
           {/* Card 5: AI & Machine Learning (2 Columns) */}
-          <div className="bento-card md:col-span-2 md:order-4 hover:border-purple-500/20 hover:shadow-[0_0_30px_rgba(168,85,247,0.04)]">
+          <div data-reveal="fade-up" data-delay="100" className="bento-card md:col-span-2 md:order-4 hover:border-purple-500/20 hover:shadow-[0_0_30px_rgba(168,85,247,0.04)]">
             <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-text-ghost">Intelligence</span>
             <h3 className="text-xl font-bold text-text-primary mt-2 mb-6">Generative AI & Machine Learning</h3>
 
@@ -228,7 +228,7 @@ export default function About() {
           </div>
 
           {/* Card 4: Developer Toolchain (1 Column) */}
-          <div className="bento-card md:col-span-1 md:order-3 flex flex-col justify-between hover:border-emerald-500/20 hover:shadow-[0_0_30px_rgba(16,185,129,0.04)]">
+          <div data-reveal="fade-right" data-delay="150" className="bento-card md:col-span-1 md:order-3 flex flex-col justify-between hover:border-emerald-500/20 hover:shadow-[0_0_30px_rgba(160,185,129,0.04)]">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-text-ghost">Toolchain</span>
               <h3 className="text-xl font-bold text-text-primary mt-2 mb-6">Tools & Workspaces</h3>
@@ -262,7 +262,7 @@ export default function About() {
           </div>
 
           {/* Card 6: Interactive Neural visualizer (1 Column) */}
-          <div className="bento-card hidden md:flex md:col-span-1 md:order-5 flex-col justify-between h-[250px] relative overflow-hidden hover:border-indigo-500/20 hover:shadow-[0_0_30px_rgba(99,102,241,0.04)]">
+          <div data-reveal="scale-up" data-delay="150" className="bento-card hidden md:flex md:col-span-1 md:order-5 flex-col justify-between h-[250px] relative overflow-hidden hover:border-indigo-500/20 hover:shadow-[0_0_30px_rgba(99,102,241,0.04)]">
             <NeuralNet />
 
             <div className="relative z-10 flex flex-col justify-between h-full">

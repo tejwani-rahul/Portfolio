@@ -11,13 +11,13 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-32 pb-24 px-4 md:px-8">
-      <div className="max-w-5xl mx-auto w-full z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section id="home" className="hero-section relative min-h-screen flex items-center justify-center pt-28 md:pt-36 pb-16 md:pb-24 px-4 md:px-8">
+      <div className="hero-grid max-w-5xl mx-auto w-full z-10 flex flex-col items-center text-center">
 
-        {/* Left: Editorial Typography */}
-        <div className="lg:col-span-7 flex flex-col items-start text-left">
+        {/* Editorial Typography Column */}
+        <div className="hero-text-col flex flex-col items-center text-center w-full">
           {/* Status Badge */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-[10px] uppercase tracking-[0.2em] font-medium bg-text-primary/[0.03] text-text-dim border border-border-primary mb-8">
+          <div data-reveal="fade-up" data-delay="0" className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-[10px] uppercase tracking-[0.2em] font-medium bg-text-primary/[0.03] text-text-dim border border-border-primary mb-6 sm:mb-8">
             <span className="relative flex h-1.5 w-1.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 dark:bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500 dark:bg-emerald-400"></span>
@@ -26,48 +26,49 @@ export default function Hero() {
           </div>
 
           {/* Huge Headline */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-4 leading-[0.95] text-text-primary uppercase font-heading">
+          <h1 data-reveal="fade-up" data-delay="80" className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-4 leading-[0.95] text-text-primary uppercase font-heading">
             RAHUL RAJA
           </h1>
 
           {/* Role line with accent */}
-          <div className="flex items-center gap-4 mb-8">
-            <div className="section-line"></div>
-            <span className="text-xs sm:text-sm uppercase tracking-[0.3em] font-medium text-text-ghost">
+          <div data-reveal="fade-up" data-delay="160" className="hero-role-row flex items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8">
+            <div className="section-line shrink-0"></div>
+            <span className="text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.2em] sm:tracking-[0.3em] font-medium text-text-ghost text-center">
               Full Stack Developer & AI/ML Engineer
             </span>
+            <div className="section-line hero-right-accent-line hidden sm:block shrink-0" style={{ transform: 'scaleX(-1)' }}></div>
           </div>
 
           {/* Short Description */}
-          <p className="max-w-lg text-sm sm:text-base text-text-dim mb-10 leading-relaxed font-light">
+          <p data-reveal="fade-up" data-delay="240" className="max-w-xl text-sm sm:text-base md:text-lg text-text-dim mb-8 sm:mb-10 leading-relaxed font-light">
             I bridge the gap between enterprise-grade Full-Stack architectures and advanced Deep Learning pipelines, transforming complex mathematical models into production-ready software solutions.
           </p>
 
           {/* Action Row */}
-          <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+          <div data-reveal="fade-up" data-delay="320" className="hero-action-row flex flex-wrap justify-center items-center gap-4 w-full mb-10">
             <a
               href="#projects"
               onClick={scrollToProjects}
-              className="px-8 py-3.5 bg-text-primary text-bg-pure font-semibold rounded-lg hover:bg-text-secondary hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2.5 text-sm tracking-wide"
+              className="btn-press px-8 py-3.5 bg-text-primary text-bg-pure font-semibold rounded-lg hover:bg-text-secondary hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2.5 text-sm tracking-wide"
             >
               View Work <ArrowRight size={14} className="ml-1" />
             </a>
             <a
               href="https://drive.google.com/uc?export=download&id=1HSw-zrNUblHInZHOwKa2Au6XCxvcq69J"
               download="Rahul_Raja_Resume.pdf"
-              className="px-8 py-3.5 bg-transparent text-text-secondary border border-border-secondary font-medium rounded-lg hover:border-text-ghost/50 hover:bg-text-primary/[0.03] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2.5 text-sm tracking-wide"
+              className="btn-press px-8 py-3.5 bg-transparent text-text-secondary border border-border-secondary font-medium rounded-lg hover:border-text-ghost/50 hover:bg-text-primary/[0.03] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2.5 text-sm tracking-wide"
             >
               <FileDown size={14} className="text-text-ghost mr-1" /> Resume
             </a>
           </div>
         </div>
 
-        {/* Right: Profile Image Frame */}
-        <div className="lg:col-span-5 w-full flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-[340px] aspect-square lg:aspect-[4/5] rounded-[2rem] border border-border-primary/80 overflow-hidden bg-bg-pure group shadow-[0_0_50px_rgba(255,255,255,0.01)] hover:border-text-ghost/30 hover:shadow-[0_0_50px_rgba(255,255,255,0.03)] transition-all duration-700">
+        {/* Profile Image Frame — Centered below on portrait, side-by-side on landscape/desktop */}
+        <div data-reveal="scale-up" data-delay="180" className="hero-image-col w-full flex justify-center">
+          <div className="hero-image-frame relative w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] aspect-square md:aspect-[4/5] rounded-[2rem] border border-border-primary/80 overflow-hidden bg-bg-pure group shadow-[0_0_50px_rgba(255,255,255,0.01)] hover:border-text-ghost/30 hover:shadow-[0_0_50px_rgba(255,255,255,0.03)] transition-all duration-700">
             {/* Portrait Image */}
             <img
-              src="assets/images/profile.webp"
+              src="/assets/images/profile.webp"
               alt="Rahul Raja"
               decoding="async"
               fetchPriority="high"
@@ -75,20 +76,6 @@ export default function Hero() {
             />
             {/* Dark Premium Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-
-            {/* Floating Rotating Emblem */}
-            <div className="absolute top-6 right-6 z-10 w-20 h-20 pointer-events-none select-none">
-              <svg className="rotating-badge w-full h-full text-white/40" viewBox="0 0 100 100">
-                <defs>
-                  <path id="text-path" d="M 50, 50 m -35, 0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" />
-                </defs>
-                <text className="text-[9px] fill-current font-bold uppercase tracking-widest">
-                  <textPath href="#text-path" startOffset="0%">
-                    • ENGINEER • DEVELOPER • CREATOR
-                  </textPath>
-                </text>
-              </svg>
-            </div>
           </div>
         </div>
 

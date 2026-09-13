@@ -111,10 +111,10 @@ export default function Navbar() {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="font-heading text-sm font-bold tracking-[0.2em] text-text-primary uppercase flex items-center gap-3 group"
+          className="font-heading text-sm font-bold tracking-[0.2em] text-text-primary uppercase flex items-center gap-2.5 sm:gap-3 group"
         >
           <span className="w-8 h-8 rounded-lg border border-text-ghost/30 flex items-center justify-center text-text-primary font-extrabold text-xs group-hover:border-text-primary/60 group-hover:bg-text-primary/5 transition-all duration-300">R</span>
-          <span className="hidden sm:inline tracking-[0.15em] font-medium text-text-secondary text-xs">RAHUL</span>
+          <span className="tracking-[0.15em] font-medium text-text-secondary text-xs">RAHUL</span>
         </a>
         
         {/* Links */}

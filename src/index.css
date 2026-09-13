@@ -115,15 +115,38 @@
 
 /* === CUSTOM UTILITIES === */
 
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @utility bento-card {
   background-color: var(--color-bg-card);
   border: 1px solid var(--color-border-primary);
   border-radius: 1.25rem;
-  padding: 2rem;
+  padding: 1.25rem;
   transition: border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
   contain: layout style;
+}
+
+@media (min-width: 640px) {
+  .bento-card {
+    padding: 2rem;
+  }
 }
 
 .bento-card:hover {
@@ -133,6 +156,35 @@
 
 .dark .bento-card:hover {
   box-shadow: 0 0 40px rgba(255, 255, 255, 0.02);
+}
+
+/* Linear-style cursor spotlight on bento cards */
+.bento-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    480px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+    rgba(15, 23, 42, 0.035),
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dark .bento-card::after {
+  background: radial-gradient(
+    480px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+    rgba(255, 255, 255, 0.05),
+    transparent 50%
+  );
+}
+
+.bento-card:hover::after {
+  opacity: 1;
 }
 
 @utility glass-panel {
@@ -147,6 +199,14 @@
   border-color: rgba(255, 255, 255, 0.08);
 }
 
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
 
 /* === SCROLLBAR === */
 ::-webkit-scrollbar {
@@ -205,10 +265,6 @@
 }
 
 /* === DECORATIVE ELEMENTS === */
-.rotating-badge {
-  animation: spin 16s linear infinite;
-}
-
 .tooltip-visible {
   opacity: 1 !important;
   transform: translate(-50%, 0) scale(1) !important;
@@ -237,11 +293,21 @@
 @layer base {
   html {
     background-color: var(--color-bg-primary);
+    overflow-x: hidden;
+    max-width: 100%;
   }
 
   body {
     @apply bg-bg-primary text-text-muted font-sans antialiased overflow-x-hidden;
+    max-width: 100%;
+    width: 100%;
     transition: none;
+  }
+
+  #root {
+    overflow-x: hidden;
+    max-width: 100%;
+    width: 100%;
   }
 
   /* Static film grain — pre-rendered 256px SVG tile, zero zoom recomputation cost */
@@ -272,25 +338,186 @@
 }
 
 /* === EXPAND IN PLACE PROJECT CARDS ANIMATION === */
-.project-card-animated {
-  transition: opacity 350ms cubic-bezier(0.16, 1, 0.3, 1), transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+@keyframes projectCardEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes projectCardExit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.97);
+  }
+}
+
+.project-card-enter {
+  animation: projectCardEnter 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: opacity, transform;
 }
 
-.project-card-hidden {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.project-card-visible {
-  opacity: 1;
-  transform: translateY(0);
+.project-card-exit {
+  animation: projectCardExit 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card-animated {
-    transition: none !important;
-    transform: none !important;
+  .project-card-enter,
+  .project-card-exit {
+    animation: none !important;
     opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* === HARDWARE-ACCELERATED SCROLL REVEALS === */
+[data-reveal] {
+  opacity: 0;
+  transition: opacity 750ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 750ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="fade-up"] {
+  transform: translate3d(0, 24px, 0);
+}
+
+[data-reveal="fade-in"] {
+  transform: translate3d(0, 0, 0);
+}
+
+[data-reveal="scale-up"] {
+  transform: scale(0.96) translate3d(0, 16px, 0);
+}
+
+[data-reveal="fade-left"] {
+  transform: translate3d(-24px, 0, 0);
+}
+
+[data-reveal="fade-right"] {
+  transform: translate3d(24px, 0, 0);
+}
+
+/* On mobile viewports, cards are single-column stacked; avoid translating off-screen horizontally */
+@media (max-width: 768px) {
+  [data-reveal="fade-left"],
+  [data-reveal="fade-right"] {
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+
+/* === TACTILE BUTTON INTERACTIONS === */
+.btn-press {
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* === HERO ADAPTIVE LAYOUT ===
+   - Side-by-side on wide desktops (>=1280px),
+   - Side-by-side on landscape tablets/screens (e.g. Nest Hub 1024x600, iPad Landscape),
+   - Side-by-side on any tablet/screen where height <= 850px,
+   - Centered magazine stack on tall portrait tablets (e.g. iPad Pro 1024x1366) and phones.
+*/
+@media (min-width: 1280px), (min-width: 768px) and (orientation: landscape), (min-width: 768px) and (max-height: 850px) {
+  .hero-section {
+    padding-top: 5.5rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .hero-grid {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: 2rem !important;
+    align-items: center !important;
+    text-align: left !important;
+  }
+
+  .hero-text-col {
+    grid-column: span 7 / span 7 !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .hero-text-col h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem) !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .hero-role-row {
+    justify-content: flex-start !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .hero-right-accent-line {
+    display: none !important;
+  }
+
+  .hero-action-row {
+    justify-content: flex-start !important;
+    margin-bottom: 0 !important;
+  }
+
+  .hero-image-col {
+    grid-column: span 5 / span 5 !important;
+    justify-content: flex-end !important;
+  }
+
+  .hero-image-frame {
+    max-width: 320px !important;
+    aspect-ratio: 4 / 5 !important;
+  }
+}
+
+/* For ultra-short landscape screens like Nest Hub (600px height) */
+@media (max-height: 650px) and (min-width: 768px) {
+  .hero-section {
+    padding-top: 4.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  .hero-text-col h1 {
+    font-size: 2.6rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .hero-text-col p {
+    margin-bottom: 1.25rem !important;
+    font-size: 0.85rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .hero-role-row {
+    margin-bottom: 0.75rem !important;
+  }
+
+  .hero-image-frame {
+    max-width: 240px !important;
+    aspect-ratio: 4 / 5 !important;
   }
 }
