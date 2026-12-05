@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Sun, Moon, Menu, X, Home, User, FolderOpen, Mail } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Sun, Moon, Menu, X, Home, User, Briefcase, FolderOpen, Mail } from 'lucide-react';
 
 export default function Navbar() {
   const [theme, setTheme] = useState(() => {
@@ -34,7 +34,7 @@ export default function Navbar() {
 
   // Scrollspy observer for active section links
   useEffect(() => {
-    const sections = ['home', 'about', 'projects', 'contact'];
+    const sections = ['home', 'about', 'experience', 'projects', 'contact'];
 
     const observerCallback = (entries) => {
       entries.forEach((entry) => {
@@ -99,13 +99,12 @@ export default function Navbar() {
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-40 px-4 md:px-8 transition-all duration-500 ${isScrolled ? 'py-3' : 'py-5'}`}>
-      <div className={`max-w-5xl mx-auto px-6 py-2.5 rounded-full glass-panel flex items-center justify-between transition-all duration-500 ${
-        isScrolled 
-          ? 'shadow-lg shadow-black/20 dark:shadow-black/55 bg-bg-card/45 dark:bg-bg-card/25 border-text-primary/10' 
+      <div className={`max-w-5xl mx-auto px-6 py-2.5 rounded-full glass-panel flex items-center justify-between transition-all duration-500 ${isScrolled
+          ? 'shadow-lg shadow-black/20 dark:shadow-black/55 bg-bg-card/45 dark:bg-bg-card/25 border-text-primary/10'
           : 'shadow-sm bg-bg-card/15 dark:bg-bg-card/5'
-      }`}>
+        }`}>
         {/* Brand Mark */}
-        <a 
+        <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
@@ -113,35 +112,42 @@ export default function Navbar() {
           }}
           className="font-heading text-sm font-bold tracking-[0.2em] text-text-primary uppercase flex items-center gap-2.5 sm:gap-3 group"
         >
-          <span className="w-8 h-8 rounded-lg border border-text-ghost/30 flex items-center justify-center text-text-primary font-extrabold text-xs group-hover:border-text-primary/60 group-hover:bg-text-primary/5 transition-all duration-300">R</span>
+          <span className="w-8 h-8 rounded-lg border border-text-ghost/30 flex items-center justify-center text-text-primary font-bold text-xs group-hover:border-text-primary/60 group-hover:bg-text-primary/5 transition-all duration-300">R</span>
           <span className="tracking-[0.15em] font-medium text-text-secondary text-xs">RAHUL</span>
         </a>
-        
+
         {/* Links */}
         <nav className="hidden md:flex items-center gap-8">
-          <a 
-            href="#home" 
+          <a
+            href="#home"
             onClick={(e) => handleNavLinkClick(e, 'home')}
             className={`nav-link ${activeSection === 'home' ? 'active' : ''}`}
           >
             Home
           </a>
-          <a 
-            href="#about" 
+          <a
+            href="#about"
             onClick={(e) => handleNavLinkClick(e, 'about')}
             className={`nav-link ${activeSection === 'about' ? 'active' : ''}`}
           >
             About
           </a>
-          <a 
-            href="#projects" 
+          <a
+            href="#experience"
+            onClick={(e) => handleNavLinkClick(e, 'experience')}
+            className={`nav-link ${activeSection === 'experience' ? 'active' : ''}`}
+          >
+            Experience
+          </a>
+          <a
+            href="#projects"
             onClick={(e) => handleNavLinkClick(e, 'projects')}
             className={`nav-link ${activeSection === 'projects' ? 'active' : ''}`}
           >
             Work
           </a>
-          <a 
-            href="#contact" 
+          <a
+            href="#contact"
             onClick={(e) => handleNavLinkClick(e, 'contact')}
             className={`nav-link ${activeSection === 'contact' ? 'active' : ''}`}
           >
@@ -152,18 +158,18 @@ export default function Navbar() {
         {/* Buttons */}
         <div className="flex items-center gap-3">
           {/* Theme Switcher */}
-          <button 
+          <button
             onClick={toggleTheme}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-text-ghost hover:text-text-primary hover:bg-text-primary/5 transition-all border border-border-primary cursor-pointer" 
+            className="w-9 h-9 rounded-full flex items-center justify-center text-text-ghost hover:text-text-primary hover:bg-text-primary/5 transition-all border border-border-muted cursor-pointer"
             aria-label="Toggle Theme"
           >
             {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
           </button>
 
           {/* Mobile Navigation Toggle */}
-          <button 
+          <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-text-ghost hover:text-text-primary hover:bg-text-primary/5 transition-all border border-border-primary cursor-pointer" 
+            className="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-text-ghost hover:text-text-primary hover:bg-text-primary/5 transition-all border border-border-muted cursor-pointer"
             aria-label="Toggle Menu"
           >
             {isMobileMenuOpen ? <X size={14} /> : <Menu size={14} />}
@@ -174,34 +180,29 @@ export default function Navbar() {
       {/* Mobile Navigation Menu */}
       {isMobileMenuOpen && (
         <div className="max-w-5xl mx-auto mt-3 px-6 py-4 rounded-2xl glass-panel shadow-xl flex flex-col gap-1 md:hidden transition-all duration-300">
-          <a 
-            href="#home" 
-            onClick={(e) => handleNavLinkClick(e, 'home')}
-            className="px-4 py-3 rounded-xl hover:bg-text-primary/5 text-text-ghost hover:text-text-primary font-medium transition-all duration-200 flex items-center gap-3 text-xs uppercase tracking-widest"
-          >
-            <Home size={12} className="opacity-40" /> Home
-          </a>
-          <a 
-            href="#about" 
-            onClick={(e) => handleNavLinkClick(e, 'about')}
-            className="px-4 py-3 rounded-xl hover:bg-text-primary/5 text-text-ghost hover:text-text-primary font-medium transition-all duration-200 flex items-center gap-3 text-xs uppercase tracking-widest"
-          >
-            <User size={12} className="opacity-40" /> About
-          </a>
-          <a 
-            href="#projects" 
-            onClick={(e) => handleNavLinkClick(e, 'projects')}
-            className="px-4 py-3 rounded-xl hover:bg-text-primary/5 text-text-ghost hover:text-text-primary font-medium transition-all duration-200 flex items-center gap-3 text-xs uppercase tracking-widest"
-          >
-            <FolderOpen size={12} className="opacity-40" /> Work
-          </a>
-          <a 
-            href="#contact" 
-            onClick={(e) => handleNavLinkClick(e, 'contact')}
-            className="px-4 py-3 rounded-xl hover:bg-text-primary/5 text-text-ghost hover:text-text-primary font-medium transition-all duration-200 flex items-center gap-3 text-xs uppercase tracking-widest"
-          >
-            <Mail size={12} className="opacity-40" /> Contact
-          </a>
+          {[
+            { id: 'home', label: 'Home', Icon: Home },
+            { id: 'about', label: 'About', Icon: User },
+            { id: 'experience', label: 'Experience', Icon: Briefcase },
+            { id: 'projects', label: 'Work', Icon: FolderOpen },
+            { id: 'contact', label: 'Contact', Icon: Mail },
+          ].map(({ id, label, Icon }) => {
+            const isActive = activeSection === id;
+            return (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={(e) => handleNavLinkClick(e, id)}
+                className={`px-4 py-3 rounded-xl transition-all duration-200 flex items-center gap-3 text-xs uppercase tracking-widest ${
+                  isActive
+                    ? 'bg-text-primary/[0.06] text-text-primary font-semibold'
+                    : 'hover:bg-text-primary/5 text-text-ghost hover:text-text-primary font-medium'
+                }`}
+              >
+                <Icon size={12} className={isActive ? 'opacity-80' : 'opacity-40'} /> {label}
+              </a>
+            );
+          })}
         </div>
       )}
     </header>

@@ -1,15 +1,5 @@
 @import "tailwindcss";
 
-/* Override devicon's missing font-display to prevent FOIT (Flash of Invisible Text).
-   Our stylesheet loads after the CDN, so this @font-face wins the cascade. */
-@font-face {
-  font-family: 'devicon';
-  src: url('https://cdn.jsdelivr.net/gh/devicons/devicon@2.17.0/fonts/devicon.ttf') format('truetype');
-  font-display: swap;
-  font-weight: normal;
-  font-style: normal;
-}
-
 /* 
   Monochrome Portfolio — Dark Mode default with elegant Light Mode
 */
@@ -26,14 +16,14 @@
   --bg-subtle: #f1f5f9;
   --border-primary: #e4e4e7;
   --border-secondary: #cbd5e1;
-  --border-muted: #94a3b8;
+  --border-muted: #7c8aa0;
 
   --text-primary: #0f172a;
   --text-secondary: #1e293b;
-  --text-muted: #334155;
-  --text-dim: #475569;
-  --text-ghost: #4b5a6d;
-  --text-faint: #4e5d71;
+  --text-muted: #323b49;
+  --text-dim: #3d4a5c;
+  --text-ghost: #414e60;
+  --text-faint: #455365;
 }
 
 .dark {
@@ -46,14 +36,14 @@
   --bg-subtle: #1a1a1a;
   --border-primary: #222222;
   --border-secondary: #2a2a2a;
-  --border-muted: #333333;
+  --border-muted: #636363;
 
   --text-primary: #ffffff;
   --text-secondary: #f5f5f5;
   --text-muted: #e5e5e5;
-  --text-dim: #a3a3a3;
-  --text-ghost: #9ca3af;
-  --text-faint: #9ca3af;
+  --text-dim: #b0b0b0;
+  --text-ghost: #a6adb8;
+  --text-faint: #a1a8b3;
 }
 
 @theme {
@@ -77,16 +67,6 @@
   --color-text-dim: var(--text-dim);
   --color-text-ghost: var(--text-ghost);
   --color-text-faint: var(--text-faint);
-
-  /* === Legacy compatibility aliases === */
-  --color-dark-bg: var(--bg-primary);
-  --color-dark-card: var(--bg-card);
-  --color-dark-border: var(--border-primary);
-
-  --color-light-bg: var(--bg-primary);
-  --color-light-card: var(--bg-card);
-  --color-light-border: var(--border-primary);
-
   /* === Typography === */
   --font-sans: "Inter", sans-serif;
   --font-heading: "Space Grotesk", sans-serif;
@@ -101,6 +81,7 @@
 /* === KEYFRAMES === */
 
 @keyframes neuralPulse {
+
   0%,
   100% {
     transform: scale(1);
@@ -118,6 +99,7 @@
 @utility no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+
   &::-webkit-scrollbar {
     display: none;
   }
@@ -164,11 +146,9 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(
-    480px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-    rgba(15, 23, 42, 0.035),
-    transparent 50%
-  );
+  background: radial-gradient(480px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+      rgba(15, 23, 42, 0.035),
+      transparent 50%);
   opacity: 0;
   transition: opacity 0.4s ease;
   pointer-events: none;
@@ -176,11 +156,9 @@
 }
 
 .dark .bento-card::after {
-  background: radial-gradient(
-    480px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-    rgba(255, 255, 255, 0.05),
-    transparent 50%
-  );
+  background: radial-gradient(480px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+      rgba(255, 255, 255, 0.05),
+      transparent 50%);
 }
 
 .bento-card:hover::after {
@@ -203,6 +181,7 @@
 @utility no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+
   &::-webkit-scrollbar {
     display: none;
   }
@@ -343,6 +322,7 @@
     opacity: 0;
     transform: translate3d(0, 32px, 0) scale(0.96);
   }
+
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -354,6 +334,7 @@
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
+
   100% {
     opacity: 0;
     transform: translate3d(0, 20px, 0) scale(0.97);
@@ -371,6 +352,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .project-card-enter,
   .project-card-exit {
     animation: none !important;
@@ -383,7 +365,7 @@
 [data-reveal] {
   opacity: 0;
   transition: opacity 750ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 750ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform 750ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -409,6 +391,7 @@
 
 /* On mobile viewports, cards are single-column stacked; avoid translating off-screen horizontally */
 @media (max-width: 768px) {
+
   [data-reveal="fade-left"],
   [data-reveal="fade-right"] {
     transform: translate3d(0, 24px, 0);
@@ -444,7 +427,9 @@
    - Side-by-side on any tablet/screen where height <= 850px,
    - Centered magazine stack on tall portrait tablets (e.g. iPad Pro 1024x1366) and phones.
 */
-@media (min-width: 1280px), (min-width: 768px) and (orientation: landscape), (min-width: 768px) and (max-height: 850px) {
+@media (min-width: 1280px),
+(min-width: 768px) and (orientation: landscape),
+(min-width: 768px) and (max-height: 850px) {
   .hero-section {
     padding-top: 5.5rem !important;
     padding-bottom: 2rem !important;
@@ -474,11 +459,16 @@
     margin-bottom: 1.25rem !important;
   }
 
-  .hero-right-accent-line {
-    display: none !important;
+  .hero-left-accent-line {
+    display: block !important;
   }
 
   .hero-action-row {
+    justify-content: flex-start !important;
+    margin-bottom: 0 !important;
+  }
+
+  .hero-proof-row {
     justify-content: flex-start !important;
     margin-bottom: 0 !important;
   }
@@ -520,4 +510,4 @@
     max-width: 240px !important;
     aspect-ratio: 4 / 5 !important;
   }
-}
+}

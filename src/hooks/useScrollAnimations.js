@@ -52,18 +52,7 @@ export function useScrollAnimations() {
     };
 
     observeElements();
-
-    // Observe any elements mounted dynamically
-    const mutationObserver = new MutationObserver(() => {
-      observeElements();
-    });
-
-    mutationObserver.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
-
-    // 3. High-performance delegated mouse spotlight tracking for .bento-card
+// 3. High-performance delegated mouse spotlight tracking for .bento-card
     let rafId = null;
     const handleMouseMove = (e) => {
       if (rafId) return;
@@ -84,7 +73,6 @@ export function useScrollAnimations() {
 
     return () => {
       observer.disconnect();
-      mutationObserver.disconnect();
       window.removeEventListener('mousemove', handleMouseMove);
       if (rafId) cancelAnimationFrame(rafId);
     };

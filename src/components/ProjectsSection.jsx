@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { ChevronDown, ChevronUp, ChevronLeft, ChevronRight } from 'lucide-react';
 import ProjectCard from './ProjectCard';
 import { projectsData } from '../data/projects';
 
@@ -16,6 +16,7 @@ const INITIAL_PROJECT_COUNT = 4;
 
 export default function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [mobileIndex, setMobileIndex] = useState(0);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const [isCollapsing, setIsCollapsing] = useState(false);
@@ -23,6 +24,7 @@ export default function ProjectsSection() {
   const toggleButtonRef = useRef(null);
   const firstRevealedRef = useRef(null);
   const collapseTimeoutRef = useRef(null);
+  const touchStartX = useRef(null);
 
   const getCategoryCount = (catId) => {
     if (catId === 'all') return projectsData.length;
@@ -48,9 +50,37 @@ export default function ProjectsSection() {
   const handleCategoryChange = (catId) => {
     if (activeCategory === catId) return;
     setActiveCategory(catId);
+    setMobileIndex(0);
     setIsExpanded(false);
     setIsMounted(false);
     setIsCollapsing(false);
+  };
+
+  const safeMobileIndex = totalProjects > 0 ? Math.min(mobileIndex, totalProjects - 1) : 0;
+  const activeMobileProject = filteredProjects[safeMobileIndex];
+
+  const handleMobilePrev = () => {
+    if (totalProjects <= 1) return;
+    setMobileIndex((prev) => (prev - 1 + totalProjects) % totalProjects);
+  };
+
+  const handleMobileNext = () => {
+    if (totalProjects <= 1) return;
+    setMobileIndex((prev) => (prev + 1) % totalProjects);
+  };
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(dx) > 45) {
+      if (dx < 0) handleMobileNext();
+      else handleMobilePrev();
+    }
   };
 
   const handleToggle = () => {
@@ -98,7 +128,7 @@ export default function ProjectsSection() {
               <div className="section-line"></div>
               <span className="text-text-ghost font-medium tracking-[0.2em] uppercase text-[10px]">Selected Work</span>
             </div>
-            <h2 className="text-[26px] min-[420px]:text-3xl sm:text-5xl font-bold text-text-primary leading-none uppercase mb-3 whitespace-nowrap">
+            <h2 className="text-2xl min-[360px]:text-[26px] min-[420px]:text-3xl sm:text-5xl font-bold text-text-primary leading-none uppercase mb-3 whitespace-nowrap">
               FEATURED PROJECTS
             </h2>
             <p className="max-w-md text-sm text-text-dim leading-relaxed font-light">
@@ -107,7 +137,7 @@ export default function ProjectsSection() {
           </div>
 
           {/* Minimalist Category Filter Pills (Positioned on the right on desktop) */}
-          <div className="flex flex-nowrap items-center lg:justify-end gap-1.5 sm:gap-2 shrink-0 overflow-x-auto no-scrollbar max-w-full pb-1 -mx-1 px-1">
+          <div className="flex flex-nowrap items-center lg:justify-end gap-1 sm:gap-2 shrink-0 overflow-x-auto no-scrollbar max-w-full pb-1">
             {CATEGORIES.map((cat) => {
               const count = getCategoryCount(cat.id);
               const isActive = activeCategory === cat.id;
@@ -117,14 +147,14 @@ export default function ProjectsSection() {
                   key={cat.id}
                   type="button"
                   onClick={() => handleCategoryChange(cat.id)}
-                  className={`btn-press px-2.5 sm:px-3 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono tracking-wide transition-all duration-300 flex items-center gap-1 sm:gap-1.5 cursor-pointer border whitespace-nowrap shrink-0 ${
+                  className={`btn-press px-1.5 min-[390px]:px-2 sm:px-3 py-1 rounded-lg text-[9.5px] min-[390px]:text-[10px] sm:text-[11px] font-mono sm:tracking-wide transition-all duration-300 flex items-center gap-1 sm:gap-1.5 cursor-pointer border whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'bg-text-primary text-bg-pure border-text-primary shadow-sm font-semibold'
-                      : 'bg-bg-card/70 text-text-dim border-border-primary hover:border-border-secondary hover:text-text-primary hover:bg-bg-subtle'
+                      : 'bg-bg-card/70 text-text-dim border-border-muted hover:border-text-primary hover:text-text-primary hover:bg-bg-subtle'
                   }`}
                 >
                   <span>{cat.label}</span>
-                  <span className={`text-[9px] px-1.5 py-0.2 rounded ${
+                  <span className={`text-[8.5px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded ${
                     isActive ? 'bg-bg-pure/20 text-bg-pure font-bold' : 'bg-bg-subtle text-text-ghost font-medium'
                   }`}>
                     {count}
@@ -135,8 +165,71 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Project Cards Bento Grid */}
-        <div id="projects-grid" className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {/* Mobile Project Carousel (rendered below md breakpoint) */}
+        {activeMobileProject && (
+          <div className="md:hidden">
+            <div
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="project-card-enter grid grid-cols-1 min-h-[680px] sm:min-h-[730px]"
+              key={`mobile-${activeCategory}-${activeMobileProject.id}`}
+            >
+              <ProjectCard project={activeMobileProject} />
+            </div>
+
+            {totalProjects > 1 && (
+              <div className="mt-6 flex flex-col items-center gap-2.5">
+                <div className="w-full flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={handleMobilePrev}
+                    aria-label="Previous project"
+                    className="btn-press w-9 h-9 rounded-full border border-border-muted bg-bg-card text-text-secondary hover:text-text-primary hover:border-text-primary flex items-center justify-center shrink-0 transition-all cursor-pointer"
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
+
+                  <div className="flex items-center justify-center gap-1.5 flex-wrap" role="tablist" aria-label="Project slides">
+                    {filteredProjects.map((proj, idx) => {
+                      const isSelected = idx === safeMobileIndex;
+                      return (
+                        <button
+                          key={proj.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isSelected}
+                          aria-label={`View ${proj.title}`}
+                          onClick={() => setMobileIndex(idx)}
+                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                            isSelected
+                              ? 'w-5 bg-text-primary'
+                              : 'w-2 bg-border-muted hover:bg-text-ghost'
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleMobileNext}
+                    aria-label="Next project"
+                    className="btn-press w-9 h-9 rounded-full border border-border-muted bg-bg-card text-text-secondary hover:text-text-primary hover:border-text-primary flex items-center justify-center shrink-0 transition-all cursor-pointer"
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
+
+                <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-text-ghost">
+                  {safeMobileIndex + 1} / {totalProjects}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Desktop / Tablet Project Cards Bento Grid */}
+        <div id="projects-grid" className="hidden md:grid md:grid-cols-2 gap-5">
           {/* Initial / Category Filtered projects */}
           {initialProjects.map((project, idx) => (
             <div 
@@ -173,16 +266,16 @@ export default function ProjectsSection() {
           })}
         </div>
 
-        {/* Expand / Collapse In-Place Toggle Button (Only for 'All Projects' view when > 4) */}
+        {/* Expand / Collapse In-Place Toggle Button (Only on desktop/tablet for 'All Projects' when > 4) */}
         {isAll && totalProjects > INITIAL_PROJECT_COUNT && (
-          <div data-reveal="fade-up" data-delay="100" className="flex justify-center mt-16">
+          <div data-reveal="fade-up" data-delay="100" className="hidden md:flex justify-center mt-16">
             <button 
               ref={toggleButtonRef}
               type="button"
               onClick={handleToggle}
               aria-expanded={isExpanded}
               aria-controls="projects-grid"
-              className="btn-press px-8 py-3.5 bg-transparent text-text-secondary border border-border-secondary font-medium rounded-lg hover:bg-text-primary hover:text-bg-pure hover:border-text-primary transition-all duration-300 flex items-center gap-2 group text-sm tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-text-primary cursor-pointer"
+              className="btn-press px-8 py-3.5 bg-transparent text-text-secondary border border-border-muted font-medium rounded-lg hover:bg-text-primary hover:text-bg-pure hover:border-text-primary transition-all duration-300 flex items-center gap-2 group text-sm tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-text-primary cursor-pointer"
             >
               <span>
                 {isExpanded ? 'Show Fewer Projects' : `View All Projects (${totalProjects})`}

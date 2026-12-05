@@ -1,63 +1,13 @@
-import React from 'react';
-import { ExternalLink, BarChart3 } from 'lucide-react';
-import { GithubIcon } from './BrandIcons';
+import { ExternalLink, BarChart3, Lock } from 'lucide-react';
 
-const getTechTagStyle = (techName) => {
-  const name = techName.toLowerCase().trim();
-  
-  if (name.includes('full stack') || name.includes('fullstack')) {
-    return 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-500/20';
-  }
-  if (name.includes('mongodb') || name.includes('mongo')) {
-    return 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20';
-  }
-  if (name.includes('llm') || name.includes('agent') || name.includes('openai')) {
-    return 'bg-violet-500/10 text-violet-700 dark:text-violet-400 border-violet-200 dark:border-violet-500/20';
-  }
-  if (name.includes('redux')) {
-    return 'bg-pink-500/10 text-pink-700 dark:text-pink-400 border-pink-200 dark:border-pink-500/20';
-  }
-  if (name.includes('pytorch') || name.includes('yolo') || name.includes('resnet')) {
-    return 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-500/20';
-  }
-  if (name.includes('vision') || name.includes('cv') || name.includes('opencv')) {
-    return 'bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-200 dark:border-purple-500/20';
-  }
-  if (name.includes('python')) {
-    return 'bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-200 dark:border-sky-500/20';
-  }
-  if (name.includes('react')) {
-    return 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border-cyan-200 dark:border-cyan-500/20';
-  }
-  if (name.includes('node') || name.includes('express')) {
-    return 'bg-green-500/10 text-green-700 dark:text-green-400 border-green-200 dark:border-green-500/20';
-  }
-  if (name.includes('jwt') || name.includes('security') || name.includes('auth')) {
-    return 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/20';
-  }
-  if (name.includes('postgres') || name.includes('postgresql')) {
-    return 'bg-blue-400/10 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-400/20';
-  }
-  if (name.includes('kotlin')) {
-    return 'bg-indigo-400/10 text-indigo-700 dark:text-indigo-400 border-indigo-200 dark:border-indigo-400/20';
-  }
-  if (name.includes('mysql') || name.includes('sql') || name.includes('jdbc')) {
-    return 'bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-200 dark:border-orange-500/20';
-  }
-  if (name.includes('java')) {
-    return 'bg-red-500/10 text-red-700 dark:text-red-400 border-red-200 dark:border-red-500/20';
-  }
-  if (name.includes('tailwind')) {
-    return 'bg-teal-500/10 text-teal-700 dark:text-teal-400 border-teal-200 dark:border-teal-500/20';
-  }
-  
-  return 'bg-bg-subtle text-text-muted border-border-secondary';
-};
+const TECH_TAG_STYLE = "bg-bg-subtle text-text-dim border border-border-primary";
 
 const getProjectHoverStyle = (id) => {
   switch(id) {
     case 'nextorbit':
       return 'hover:border-blue-500/30 hover:shadow-[0_0_50px_rgba(59,130,246,0.06)]';
+    case 'invoice-automation':
+      return 'hover:border-sky-500/30 hover:shadow-[0_0_50px_rgba(14,165,233,0.06)]';
     case 'aerial-detection':
       return 'hover:border-rose-500/30 hover:shadow-[0_0_50px_rgba(244,63,94,0.06)]';
     case 'multimodal-commentary':
@@ -131,7 +81,7 @@ export default function ProjectCard({ project }) {
         {/* Tech Stack Tags */}
         <div className="flex flex-wrap gap-1.5 mb-4 mt-auto">
           {project.tech.map((t, idx) => (
-            <span key={idx} className={`text-[9px] sm:text-[10px] font-semibold px-2.5 py-0.5 rounded-md border ${getTechTagStyle(t)}`}>
+            <span key={idx} className={`text-[9px] sm:text-[10px] font-semibold px-2.5 py-0.5 rounded-md border ${TECH_TAG_STYLE}`}>
               {t}
             </span>
           ))}
@@ -139,14 +89,20 @@ export default function ProjectCard({ project }) {
 
         {/* Actions */}
         <div className="flex items-center gap-4 pt-3.5 border-t border-border-primary">
-          <a 
-            href={project.repoUrl} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="btn-press text-xs font-medium text-text-ghost hover:text-text-primary flex items-center gap-1.5 transition-colors"
-          >
-            <GithubIcon size={13} /> Repository
-          </a>
+          {project.repoUrl ? (
+            <a 
+              href={project.repoUrl} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="btn-press text-xs font-medium text-text-ghost hover:text-text-primary flex items-center gap-1.5 transition-colors"
+            >
+              <img src="/icons/github.svg" alt="GitHub" className="w-3.5 h-3.5 object-contain dark:invert" /> Repository
+            </a>
+          ) : !project.liveUrl ? (
+            <span className="text-xs font-medium text-text-ghost flex items-center gap-1.5">
+              <Lock size={12} aria-hidden="true" /> Repository on Request
+            </span>
+          ) : null}
           
           {project.liveUrl && (
             <a 

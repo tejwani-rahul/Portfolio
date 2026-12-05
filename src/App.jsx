@@ -1,4 +1,3 @@
-import React, { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Footer from './components/Footer';
@@ -7,25 +6,6 @@ import useScrollAnimations from './hooks/useScrollAnimations';
 function App() {
   // Initialize hardware-accelerated scroll reveals, bento spotlight, and scroll progress
   useScrollAnimations();
-
-  // Legacy route redirect: smoothly forward any bookmarks or links from #/archive to #projects
-  useEffect(() => {
-    const handleHashCheck = () => {
-      if (window.location.hash === '#/archive' || window.location.hash === '#/archive/') {
-        window.location.hash = '#projects';
-        setTimeout(() => {
-          const projectsEl = document.getElementById('projects');
-          if (projectsEl) {
-            projectsEl.scrollIntoView({ behavior: 'smooth' });
-          }
-        }, 50);
-      }
-    };
-
-    handleHashCheck();
-    window.addEventListener('hashchange', handleHashCheck);
-    return () => window.removeEventListener('hashchange', handleHashCheck);
-  }, []);
 
   return (
     <>
