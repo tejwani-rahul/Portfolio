@@ -238,7 +238,7 @@ export default function ProjectsSection() {
                     <ChevronLeft size={16} />
                   </button>
 
-                  <div className="flex items-center justify-center gap-1.5 flex-wrap" role="tablist" aria-label="Project slides">
+                  <div className="flex items-center justify-center flex-wrap" role="tablist" aria-label="Project slides">
                     {filteredProjects.map((proj, idx) => {
                       const isSelected = idx === safeMobileIndex;
                       return (
@@ -249,11 +249,16 @@ export default function ProjectsSection() {
                           aria-selected={isSelected}
                           aria-label={`View ${proj.title}`}
                           onClick={() => setMobileIndex(idx)}
-                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${isSelected
-                            ? 'w-5 bg-text-primary'
-                            : 'w-2 bg-border-muted hover:bg-text-ghost'
-                            }`}
-                        />
+                          className="focus-ring inline-flex min-w-7 min-h-7 items-center justify-center rounded-full cursor-pointer"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`h-2 rounded-full transition-all duration-300 ${isSelected
+                              ? 'w-5 bg-text-primary'
+                              : 'w-2 bg-border-muted hover:bg-text-ghost'
+                              }`}
+                          />
+                        </button>
                       );
                     })}
                   </div>

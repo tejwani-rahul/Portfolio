@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { Check, Copy } from 'lucide-react';
 
 const EMAIL = 'rahul.tejwani.456@gmail.com';
@@ -58,7 +58,7 @@ export default function ContactCopyButton() {
       <span className="relative inline-flex h-4 w-4 shrink-0 items-center justify-center">
         <AnimatePresence initial={false} mode="wait">
           {copied ? (
-            <motion.span
+            <m.span
               key="check"
               initial={prefersReducedMotion ? false : { scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -67,9 +67,9 @@ export default function ContactCopyButton() {
               className="inline-flex"
             >
               <Check className="h-4 w-4" aria-hidden="true" />
-            </motion.span>
+            </m.span>
           ) : (
-            <motion.span
+            <m.span
               key="copy"
               initial={prefersReducedMotion ? false : { scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -78,7 +78,7 @@ export default function ContactCopyButton() {
               className="inline-flex"
             >
               <Copy className="h-4 w-4" aria-hidden="true" />
-            </motion.span>
+            </m.span>
           )}
         </AnimatePresence>
       </span>

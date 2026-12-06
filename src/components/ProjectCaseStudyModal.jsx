@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, Lock, X } from 'lucide-react';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
 
@@ -104,7 +104,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
   return createPortal(
     <AnimatePresence>
       {project && (
-        <motion.div
+        <m.div
           key="case-study-backdrop"
           initial={prefersReducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -114,7 +114,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
           data-lenis-prevent
           className="fixed inset-0 z-[10000] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-hidden overscroll-contain"
         >
-          <motion.div
+          <m.div
             key={project.id}
             ref={panelRef}
             role="dialog"
@@ -285,8 +285,8 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                 )}
               </div>
             </footer>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>,
     document.body

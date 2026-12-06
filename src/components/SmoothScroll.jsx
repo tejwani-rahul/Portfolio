@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
-import Lenis from 'lenis';
 import { SmoothScrollContext } from '../hooks/useSmoothScroll';
 
 const LENIS_OPTIONS = {
@@ -17,7 +16,9 @@ export default function SmoothScroll({ children }) {
 
   useEffect(() => {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
     let rafId = 0;
+    let cancelled = false;
 
     const destroyLenis = () => {
       cancelAnimationFrame(rafId);
@@ -28,8 +29,10 @@ export default function SmoothScroll({ children }) {
       }
     };
 
-    const initLenis = () => {
-      if (motionQuery.matches || lenisRef.current) return;
+    const initLenis = async () => {
+      if (motionQuery.matches || !pointerQuery.matches || lenisRef.current) return;
+      const { default: Lenis } = await import('lenis');
+      if (cancelled || motionQuery.matches || !pointerQuery.matches || lenisRef.current) return;
       const lenis = new Lenis(LENIS_OPTIONS);
       lenisRef.current = lenis;
 
@@ -43,14 +46,17 @@ export default function SmoothScroll({ children }) {
 
     initLenis();
 
-    const handleMotionChange = (e) => {
-      if (e.matches) destroyLenis();
+    const syncMode = () => {
+      if (motionQuery.matches || !pointerQuery.matches) destroyLenis();
       else initLenis();
     };
-    motionQuery.addEventListener('change', handleMotionChange);
+    motionQuery.addEventListener('change', syncMode);
+    pointerQuery.addEventListener('change', syncMode);
 
     return () => {
-      motionQuery.removeEventListener('change', handleMotionChange);
+      cancelled = true;
+      motionQuery.removeEventListener('change', syncMode);
+      pointerQuery.removeEventListener('change', syncMode);
       destroyLenis();
     };
   }, []);
@@ -70,7 +76,8 @@ export default function SmoothScroll({ children }) {
     if (lenisRef.current && !reduced) {
       lenisRef.current.scrollTo(el, { offset });
     } else {
-      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      const top = el.getBoundingClientRect().top + window.scrollY + offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
     }
   }, []);
 

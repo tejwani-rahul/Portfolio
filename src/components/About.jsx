@@ -35,12 +35,20 @@ function renderChipIcon(item) {
           src={item.icon}
           alt=""
           aria-hidden="true"
+          width="14"
+          height="14"
+          loading="lazy"
+          decoding="async"
           className="w-3.5 h-3.5 object-contain shrink-0 dark:hidden"
         />
         <img
           src={item.iconDark}
           alt=""
           aria-hidden="true"
+          width="14"
+          height="14"
+          loading="lazy"
+          decoding="async"
           className="w-3.5 h-3.5 object-contain shrink-0 hidden dark:block"
         />
       </>
@@ -53,6 +61,10 @@ function renderChipIcon(item) {
         src={item.icon}
         alt=""
         aria-hidden="true"
+        width="14"
+        height="14"
+        loading="lazy"
+        decoding="async"
         className={`w-3.5 h-3.5 object-contain shrink-0 ${item.invertDark ? 'dark:invert' : ''}`}
       />
     );

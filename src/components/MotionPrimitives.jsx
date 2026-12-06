@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1];
 
@@ -14,7 +14,7 @@ export function FadeIn({ children, delay = 0, duration = 0.8, className }) {
   }
 
   return (
-    <motion.div
+    <m.div
       data-entrance
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
@@ -22,7 +22,7 @@ export function FadeIn({ children, delay = 0, duration = 0.8, className }) {
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -38,7 +38,7 @@ export function ScaleUnblur({ children, delay = 0, duration = 0.65, className })
   }
 
   return (
-    <motion.div
+    <m.div
       data-entrance
       initial={{ scale: 0.96 }}
       animate={{ scale: 1 }}
@@ -47,6 +47,6 @@ export function ScaleUnblur({ children, delay = 0, duration = 0.65, className })
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

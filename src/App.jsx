@@ -1,4 +1,4 @@
-import { MotionConfig } from 'motion/react';
+import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import Navbar from './components/Navbar';
 import PageBackdrop from './components/PageBackdrop';
 import SmoothScroll from './components/SmoothScroll';
@@ -10,8 +10,9 @@ function App() {
   useScrollAnimations();
 
   return (
-    <MotionConfig reducedMotion="user">
-      <SmoothScroll>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <SmoothScroll>
         {/* Architectural rounded outer viewport frame (desktop) */}
       <div className="site-frame site-frame--top" aria-hidden="true" />
       <div className="site-frame site-frame--left" aria-hidden="true" />
@@ -40,8 +41,9 @@ function App() {
       <main id="main-content" className="relative z-10">
         <Home />
       </main>
-      </SmoothScroll>
-    </MotionConfig>
+        </SmoothScroll>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 

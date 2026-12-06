@@ -1,6 +1,6 @@
 import { ArrowRight, FileDown, Mail } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
-import { FadeIn, ScaleUnblur } from './MotionPrimitives';
+import { ScaleUnblur } from './MotionPrimitives';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
 
 export default function Hero() {
@@ -24,8 +24,8 @@ export default function Hero() {
     >
       <div className="hero-grid max-w-[1100px] mx-auto w-full z-10 grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-12">
 
-        {/* Editorial Typography Column */}
-        <FadeIn className="hero-text-col flex flex-col items-start text-left gap-4 w-full">
+        {/* Editorial Typography Column (visible immediately for optimal FCP/LCP) */}
+        <div className="hero-text-col flex flex-col items-start text-left gap-4 w-full">
           {/* Warm Greeting + Availability indicator */}
           <div className="flex flex-wrap items-center gap-3">
             <p className="text-lg sm:text-[20px] leading-tight tracking-tight font-medium text-foreground">
@@ -34,7 +34,7 @@ export default function Hero() {
             <a
               href="#contact"
               onClick={scrollToContact}
-              className="focus-ring inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-foreground/[0.03] dark:bg-foreground/[0.06] text-text-dim border border-border-primary hover:text-foreground hover:border-border-secondary transition-colors duration-200"
+              className="focus-ring inline-flex min-h-6 items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-foreground/[0.03] dark:bg-foreground/[0.06] text-text-dim border border-border-primary hover:text-foreground hover:border-border-secondary transition-colors duration-200"
             >
               <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                 {!prefersReducedMotion && (
@@ -49,7 +49,7 @@ export default function Hero() {
           {/* Balanced Editorial Headline */}
           <h1 className="font-heading text-[clamp(1.75rem,8.4vw,2.75rem)] md:text-[2.4rem] lg:text-[3.2rem] font-medium leading-[1.08] tracking-tight text-foreground">
             <span className="block">Full-stack developer</span>
-            <span className="block">&amp; AI/ML builder</span>
+            <span className="block">&amp; AI/ML Engineer</span>
           </h1>
 
           {/* Calm Narrative Description */}
@@ -87,7 +87,7 @@ export default function Hero() {
               <span>Resume</span>
             </a>
           </div>
-        </FadeIn>
+        </div>
 
         {/* Portrait Image Column — Full-color square card matching user preference */}
         <ScaleUnblur className="hero-image-col w-full flex justify-center md:justify-end">

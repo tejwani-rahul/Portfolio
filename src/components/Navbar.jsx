@@ -1,6 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import { Sun, Moon, Menu, X, Home, FolderOpen, User, Briefcase, Mail } from 'lucide-react';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
 
@@ -40,7 +40,10 @@ export default function Navbar() {
     const sectionChanged = prevSectionRef.current !== activeSection;
     prevSectionRef.current = activeSection;
 
+    const smQuery = window.matchMedia('(min-width: 640px)');
+
     const measurePill = (animate = false) => {
+      if (!smQuery.matches) return;
       const list = listRef.current;
       const activeEl = itemRefs.current[activeSection];
       if (!list || !activeEl) return;
@@ -56,19 +59,26 @@ export default function Navbar() {
 
     const snapPill = () => measurePill(false);
 
-    measurePill(sectionChanged);
+    if (smQuery.matches) measurePill(sectionChanged);
     window.addEventListener('resize', snapPill, { passive: true });
-    const ro = typeof ResizeObserver !== 'undefined' && listRef.current ? new ResizeObserver(snapPill) : null;
+    smQuery.addEventListener('change', snapPill);
+    const ro =
+      smQuery.matches && typeof ResizeObserver !== 'undefined' && listRef.current
+        ? new ResizeObserver(snapPill)
+        : null;
     if (ro && listRef.current) ro.observe(listRef.current);
 
     let cancelled = false;
-    document.fonts?.ready?.then(() => {
-      if (!cancelled) snapPill();
-    });
+    if (smQuery.matches) {
+      document.fonts?.ready?.then(() => {
+        if (!cancelled) snapPill();
+      });
+    }
 
     return () => {
       cancelled = true;
       window.removeEventListener('resize', snapPill);
+      smQuery.removeEventListener('change', snapPill);
       ro?.disconnect();
     };
   }, [activeSection]);
@@ -206,7 +216,7 @@ export default function Navbar() {
           <nav aria-label="Primary" className="hidden sm:block">
             <ul ref={listRef} className="relative flex items-center gap-1">
               {pillRect && (
-                <motion.span
+                <m.span
                   aria-hidden="true"
                   initial={false}
                   animate={{ x: pillRect.x, width: pillRect.width }}

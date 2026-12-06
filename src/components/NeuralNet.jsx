@@ -140,6 +140,8 @@ export default function NeuralNet() {
                   onClick={() => setActive({ layer: layerIdx, index: nodeIdx })}
                   className="cursor-pointer outline-none text-foreground focus-visible:opacity-100"
                 >
+                  {/* Expanded invisible touch target (>=24px) */}
+                  <circle cx={layer.x} cy={node.y} r={14} fill="transparent" />
                   {/* Halo */}
                   <circle
                     cx={layer.x}
