@@ -6,54 +6,68 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Default: Light mode values */
-  --bg-pure: #ffffff;
-  --bg-deep: #fafafa;
-  --bg-primary: #f4f4f5;
-  /* Light background */
-  --bg-card: #ffffff;
-  --bg-elevated: #fafafa;
-  --bg-subtle: #f1f5f9;
-  --border-primary: #e4e4e7;
-  --border-secondary: #cbd5e1;
-  --border-muted: #7c8aa0;
+  /* Reference strictly monochrome palette tokens (Light mode) */
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --muted: #f5f5f5;
+  --muted-foreground: #525252;
+  --border: #e5e5e5;
+  --ring: #0066ff;
+  --frame: #ffffff;
 
-  --text-primary: #0f172a;
-  --text-secondary: #1e293b;
-  --text-muted: #323b49;
-  --text-dim: #3d4a5c;
-  --text-ghost: #414e60;
-  --text-faint: #455365;
+  /* Derived surface & contrast scale (>=65% secondary text, 2% panel, 8% hairline) */
+  --bg-deep: #fafafa;
+  --bg-primary: var(--background);
+  --bg-card: var(--background);
+  --border-primary: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --border-secondary: color-mix(in srgb, var(--foreground) 15%, transparent);
+  --border-muted: color-mix(in srgb, var(--foreground) 14%, transparent);
+
+  --text-primary: var(--foreground);
+  --text-secondary: color-mix(in srgb, var(--foreground) 88%, var(--background));
+  --text-muted: color-mix(in srgb, var(--foreground) 80%, var(--background));
+  --text-dim: color-mix(in srgb, var(--foreground) 72%, var(--background));
+  --text-ghost: color-mix(in srgb, var(--foreground) 68%, var(--background));
 }
 
 .dark {
-  /* Dark mode values */
-  --bg-pure: #000000;
-  --bg-deep: #050505;
-  --bg-primary: #0a0a0a;
-  --bg-card: #111111;
-  --bg-elevated: #161616;
-  --bg-subtle: #1a1a1a;
-  --border-primary: #222222;
-  --border-secondary: #2a2a2a;
-  --border-muted: #636363;
+  /* Reference strictly monochrome palette tokens (Dark mode) */
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --muted: #171717;
+  --muted-foreground: #b0b0b0;
+  --border: #262626;
+  --ring: #3b82f6;
+  --frame: #0a0a0a;
 
-  --text-primary: #ffffff;
-  --text-secondary: #f5f5f5;
-  --text-muted: #e5e5e5;
-  --text-dim: #b0b0b0;
-  --text-ghost: #a6adb8;
-  --text-faint: #a1a8b3;
+  /* Derived surface & contrast scale (>=65% secondary text, 5% panel, 8% hairline) */
+  --bg-deep: #111111;
+  --bg-primary: var(--background);
+  --bg-card: var(--background);
+  --border-primary: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --border-secondary: color-mix(in srgb, var(--foreground) 15%, transparent);
+  --border-muted: color-mix(in srgb, var(--foreground) 14%, transparent);
+
+  --text-primary: var(--foreground);
+  --text-secondary: color-mix(in srgb, var(--foreground) 90%, var(--background));
+  --text-muted: color-mix(in srgb, var(--foreground) 80%, var(--background));
+  --text-dim: color-mix(in srgb, var(--foreground) 72%, var(--background));
+  --text-ghost: color-mix(in srgb, var(--foreground) 68%, var(--background));
 }
 
 @theme {
+  /* === REFERENCE COLOR TOKENS === */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
   /* === BACKGROUND SCALE === */
-  --color-bg-pure: var(--bg-pure);
   --color-bg-deep: var(--bg-deep);
   --color-bg-primary: var(--bg-primary);
   --color-bg-card: var(--bg-card);
-  --color-bg-elevated: var(--bg-elevated);
-  --color-bg-subtle: var(--bg-subtle);
 
   /* === BORDER SCALE === */
   --color-border-primary: var(--border-primary);
@@ -66,60 +80,21 @@
   --color-text-muted: var(--text-muted);
   --color-text-dim: var(--text-dim);
   --color-text-ghost: var(--text-ghost);
-  --color-text-faint: var(--text-faint);
-  /* === Typography === */
-  --font-sans: "Inter", sans-serif;
-  --font-heading: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", monospace;
-
-  /* === Animations === */
-  --animate-spin-slow: spin 12s linear infinite;
-  --animate-pulse-slow: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-neural-pulse: neuralPulse 3s infinite ease-in-out;
-}
-
-/* === KEYFRAMES === */
-
-@keyframes neuralPulse {
-
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.4;
-  }
-
-  50% {
-    transform: scale(1.3);
-    opacity: 1;
-  }
+  /* === Typography (Geist Sans, Geist Mono, Fraunces) === */
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
 }
 
 /* === CUSTOM UTILITIES === */
 
-@utility no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
 @utility bento-card {
   background-color: var(--color-bg-card);
   border: 1px solid var(--color-border-primary);
-  border-radius: 1.25rem;
+  border-radius: 1.5rem;
   padding: 1.25rem;
-  transition: border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: border-color 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1), transform 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   overflow: hidden;
   contain: layout style;
@@ -133,11 +108,11 @@
 
 .bento-card:hover {
   border-color: var(--color-border-secondary);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.04);
 }
 
 .dark .bento-card:hover {
-  box-shadow: 0 0 40px rgba(255, 255, 255, 0.02);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55), 0 4px 8px -4px rgba(0, 0, 0, 0.35);
 }
 
 /* Linear-style cursor spotlight on bento cards */
@@ -165,28 +140,6 @@
   opacity: 1;
 }
 
-@utility glass-panel {
-  backdrop-filter: blur(16px) saturate(1.3);
-  background-color: rgba(255, 255, 255, 0.45);
-  border: 1px solid rgba(15, 23, 42, 0.07);
-}
-
-.dark .glass-panel {
-  backdrop-filter: blur(16px) saturate(1.2);
-  background-color: rgba(10, 10, 10, 0.4);
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-
-@utility no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
 /* === SCROLLBAR === */
 ::-webkit-scrollbar {
   width: 5px;
@@ -206,57 +159,134 @@
   background-color: var(--color-text-ghost);
 }
 
-/* === NAV LINKS === */
-.nav-link {
-  position: relative;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--color-text-ghost);
-  transition: color 0.3s;
-  padding-bottom: 0.25rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+.modal-scrollbar {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-muted) transparent;
 }
 
-.nav-link:hover {
-  color: var(--color-text-primary);
+.modal-scrollbar::-webkit-scrollbar {
+  width: 6px;
 }
 
-.nav-link::after {
-  content: '';
+.modal-scrollbar::-webkit-scrollbar-track {
+  background-color: transparent;
+  margin-block: 12px;
+}
+
+.modal-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-secondary);
+  border-radius: 9999px;
+}
+
+.modal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-border-muted);
+}
+
+/* === THEME VIEW TRANSITION === */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-anim="1"]::view-transition-old(root) {
+  z-index: 0;
+}
+
+html[data-theme-anim="1"]::view-transition-new(root) {
+  z-index: 1;
+  animation: theme-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-cx) var(--theme-cy));
+  }
+
+  to {
+    clip-path: circle(var(--theme-r) at var(--theme-cx) var(--theme-cy));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-anim="1"]::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* === ARCHITECTURAL VIEWPORT FRAME === */
+.site-frame {
+  display: block;
   position: absolute;
-  bottom: 0;
+  z-index: 9990;
+  pointer-events: none;
+  background-color: var(--frame);
+}
+
+.site-frame--top {
+  top: 0;
   left: 0;
-  width: 0;
-  height: 1px;
-  background-color: var(--color-text-primary);
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  right: 0;
+  height: 10px;
 }
 
-.nav-link:hover::after,
-.nav-link.active::after {
-  width: 100%;
+.site-frame--left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 10px;
 }
 
-.nav-link.active {
-  color: var(--color-text-primary);
-  font-weight: 600;
+.site-frame--right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 10px;
 }
 
-/* === DECORATIVE ELEMENTS === */
-.tooltip-visible {
-  opacity: 1 !important;
-  transform: translate(-50%, 0) scale(1) !important;
+.site-corner {
+  display: block;
+  position: absolute;
+  z-index: 9989;
+  pointer-events: none;
+  color: var(--frame);
 }
 
-/* Subtle horizontal accent line */
-.section-line {
-  width: 48px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--color-text-primary), transparent);
-  border-radius: 1px;
+.site-corner--top-left {
+  transform: rotate(90deg);
+  top: 10px;
+  left: 10px;
 }
 
+.site-corner--top-right {
+  top: 10px;
+  right: 10px;
+  transform: rotate(180deg);
+}
+
+@media (max-width: 850px) {
+
+  .site-frame,
+  .site-corner {
+    display: none;
+  }
+}
+
+/* Subtle monochrome top sheen for Hero & Contact backdrops */
+.hero-monochrome-sheen {
+  background-image:
+    radial-gradient(ellipse 75% 55% at 72% 20%, rgba(15, 23, 42, 0.055), transparent 70%),
+    linear-gradient(128deg, rgba(15, 23, 42, 0.05) 0%, transparent 38%, rgba(15, 23, 42, 0.04) 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+}
+
+.dark .hero-monochrome-sheen {
+  background-image:
+    radial-gradient(ellipse 75% 55% at 72% 20%, rgba(255, 255, 255, 0.075), transparent 70%),
+    linear-gradient(128deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 38%, rgba(255, 255, 255, 0.045) 68%, transparent 100%);
+}
 
 /* Vignette overlay */
 .vignette {
@@ -271,13 +301,18 @@
 /* === BASE RESETS === */
 @layer base {
   html {
-    background-color: var(--color-bg-primary);
+    background-color: var(--background);
+    color-scheme: light;
     overflow-x: hidden;
     max-width: 100%;
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-bg-primary text-text-muted font-sans antialiased overflow-x-hidden;
+    @apply bg-background text-text-muted font-sans antialiased overflow-x-hidden;
     max-width: 100%;
     width: 100%;
     transition: none;
@@ -289,12 +324,12 @@
     width: 100%;
   }
 
-  /* Static film grain — pre-rendered 256px SVG tile, zero zoom recomputation cost */
+  /* Subtle film grain — stays cleanly behind main content and modal overlays */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
-    z-index: 9999;
+    z-index: 2;
     pointer-events: none;
     opacity: 0.025;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -308,12 +343,41 @@
   h4,
   h5,
   h6 {
-    @apply font-heading tracking-tight text-text-primary;
+    @apply font-heading tracking-tight text-foreground;
   }
 
   ::selection {
     background-color: rgba(120, 119, 119, 0.22);
   }
+}
+
+.focus-ring:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 1rem;
+  z-index: 10001;
+  padding: 0.75rem 1rem;
+  background: var(--background);
+  border: 2px solid var(--ring);
+  border-radius: 0.375rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--foreground);
+}
+
+.skip-to-content:focus {
+  left: 1rem;
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
 }
 
 /* === EXPAND IN PLACE PROJECT CARDS ANIMATION === */
@@ -361,49 +425,6 @@
   }
 }
 
-/* === HARDWARE-ACCELERATED SCROLL REVEALS === */
-[data-reveal] {
-  opacity: 0;
-  transition: opacity 750ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 750ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-[data-reveal="fade-up"] {
-  transform: translate3d(0, 24px, 0);
-}
-
-[data-reveal="fade-in"] {
-  transform: translate3d(0, 0, 0);
-}
-
-[data-reveal="scale-up"] {
-  transform: scale(0.96) translate3d(0, 16px, 0);
-}
-
-[data-reveal="fade-left"] {
-  transform: translate3d(-24px, 0, 0);
-}
-
-[data-reveal="fade-right"] {
-  transform: translate3d(24px, 0, 0);
-}
-
-/* On mobile viewports, cards are single-column stacked; avoid translating off-screen horizontally */
-@media (max-width: 768px) {
-
-  [data-reveal="fade-left"],
-  [data-reveal="fade-right"] {
-    transform: translate3d(0, 24px, 0);
-  }
-}
-
-[data-reveal].revealed {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-
 /* === TACTILE BUTTON INTERACTIONS === */
 .btn-press {
   transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
@@ -414,100 +435,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-entrance] {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
-  }
-}
-
-/* === HERO ADAPTIVE LAYOUT ===
-   - Side-by-side on wide desktops (>=1280px),
-   - Side-by-side on landscape tablets/screens (e.g. Nest Hub 1024x600, iPad Landscape),
-   - Side-by-side on any tablet/screen where height <= 850px,
-   - Centered magazine stack on tall portrait tablets (e.g. iPad Pro 1024x1366) and phones.
-*/
-@media (min-width: 1280px),
-(min-width: 768px) and (orientation: landscape),
-(min-width: 768px) and (max-height: 850px) {
-  .hero-section {
-    padding-top: 5.5rem !important;
-    padding-bottom: 2rem !important;
-  }
-
-  .hero-grid {
-    display: grid !important;
-    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
-    gap: 2rem !important;
-    align-items: center !important;
-    text-align: left !important;
-  }
-
-  .hero-text-col {
-    grid-column: span 7 / span 7 !important;
-    align-items: flex-start !important;
-    text-align: left !important;
-  }
-
-  .hero-text-col h1 {
-    font-size: clamp(2.5rem, 5vw, 4.5rem) !important;
-    margin-bottom: 0.75rem !important;
-  }
-
-  .hero-role-row {
-    justify-content: flex-start !important;
-    margin-bottom: 1.25rem !important;
-  }
-
-  .hero-left-accent-line {
-    display: block !important;
-  }
-
-  .hero-action-row {
-    justify-content: flex-start !important;
-    margin-bottom: 0 !important;
-  }
-
-  .hero-proof-row {
-    justify-content: flex-start !important;
-    margin-bottom: 0 !important;
-  }
-
-  .hero-image-col {
-    grid-column: span 5 / span 5 !important;
-    justify-content: flex-end !important;
-  }
-
-  .hero-image-frame {
-    max-width: 320px !important;
-    aspect-ratio: 4 / 5 !important;
-  }
-}
-
-/* For ultra-short landscape screens like Nest Hub (600px height) */
-@media (max-height: 650px) and (min-width: 768px) {
-  .hero-section {
-    padding-top: 4.25rem !important;
-    padding-bottom: 1.25rem !important;
-  }
-
-  .hero-text-col h1 {
-    font-size: 2.6rem !important;
-    margin-bottom: 0.35rem !important;
-  }
-
-  .hero-text-col p {
-    margin-bottom: 1.25rem !important;
-    font-size: 0.85rem !important;
-    line-height: 1.45 !important;
-  }
-
-  .hero-role-row {
-    margin-bottom: 0.75rem !important;
-  }
-
-  .hero-image-frame {
-    max-width: 240px !important;
-    aspect-ratio: 4 / 5 !important;
   }
 }

@@ -84,22 +84,14 @@ export default function NeuralNet() {
 
   return (
     <div className="w-full flex flex-col items-center gap-2 select-none my-3">
-      {/* Interactive SVG Graph */}
-      <div className="w-full rounded-xl bg-bg-deep/70 border border-border-primary/70 px-3 py-2">
+      {/* Interactive SVG Graph — Strictly Monochrome */}
+      <div className="w-full rounded-2xl bg-foreground/[0.02] dark:bg-foreground/[0.04] border border-border-primary px-3 py-2">
         <svg
           viewBox="0 0 240 160"
-          className="w-full h-36 overflow-visible"
+          className="w-full h-36 overflow-visible text-foreground"
           role="img"
           aria-label="Interactive 3-layer neural network forward pass visualizer"
         >
-          <defs>
-            <linearGradient id="synapse-active" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#22d3ee" />
-              <stop offset="50%" stopColor="#818cf8" />
-              <stop offset="100%" stopColor="#34d399" />
-            </linearGradient>
-          </defs>
-
           {/* Layer Headers */}
           {LAYERS.map((layer) => (
             <text
@@ -123,10 +115,9 @@ export default function NeuralNet() {
                 y1={edge.y1}
                 x2={edge.x2}
                 y2={edge.y2}
-                stroke={highlighted ? 'url(#synapse-active)' : 'currentColor'}
-                className={highlighted ? '' : 'text-border-secondary/50'}
+                stroke="currentColor"
                 strokeWidth={highlighted ? 1.5 : 0.7}
-                strokeOpacity={highlighted ? 0.9 : 0.45}
+                strokeOpacity={highlighted ? 0.78 : 0.16}
                 style={{ transition: 'stroke-opacity 220ms ease, stroke-width 220ms ease' }}
               />
             );
@@ -137,12 +128,6 @@ export default function NeuralNet() {
             layer.nodes.map((node, nodeIdx) => {
               const isSelected = active?.layer === layerIdx && active?.index === nodeIdx;
               const isLit = isNodeHighlighted(layerIdx, nodeIdx, active);
-              const colorClass =
-                layerIdx === 0
-                  ? 'text-[#0891b2] dark:text-[#06b6d4]'
-                  : layerIdx === 1
-                  ? 'text-[#4f46e5] dark:text-[#818cf8]'
-                  : 'text-[#059669] dark:text-[#10b981]';
 
               return (
                 <g
@@ -153,7 +138,7 @@ export default function NeuralNet() {
                   onMouseEnter={() => setActive({ layer: layerIdx, index: nodeIdx })}
                   onFocus={() => setActive({ layer: layerIdx, index: nodeIdx })}
                   onClick={() => setActive({ layer: layerIdx, index: nodeIdx })}
-                  className={`cursor-pointer outline-none ${colorClass}`}
+                  className="cursor-pointer outline-none text-foreground focus-visible:opacity-100"
                 >
                   {/* Halo */}
                   <circle
@@ -161,7 +146,7 @@ export default function NeuralNet() {
                     cy={node.y}
                     r={isSelected ? 11 : 8}
                     fill="currentColor"
-                    fillOpacity={isSelected ? 0.25 : 0}
+                    fillOpacity={isSelected ? 0.16 : 0}
                     style={{ transition: 'all 200ms ease' }}
                   />
                   {/* Core Neuron */}
@@ -169,10 +154,10 @@ export default function NeuralNet() {
                     cx={layer.x}
                     cy={node.y}
                     r={isSelected ? 6.2 : isLit ? 5 : 4}
-                    fill={isLit ? 'currentColor' : 'var(--bg-card)'}
+                    fill={isLit ? 'currentColor' : 'var(--background)'}
                     stroke="currentColor"
                     strokeWidth={isSelected ? 2 : 1.3}
-                    strokeOpacity={isLit ? 1 : 0.75}
+                    strokeOpacity={isLit ? 0.95 : 0.55}
                     style={{ transition: 'all 200ms ease' }}
                   />
                 </g>
@@ -183,8 +168,8 @@ export default function NeuralNet() {
       </div>
 
       {/* Interactive Telemetry Readout */}
-      <div className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-bg-subtle/80 border border-border-primary text-[10px] font-mono">
-        <span className="text-text-primary font-semibold">
+      <div className="w-full flex items-center justify-between px-3 py-1.5 rounded-xl bg-foreground/[0.02] dark:bg-foreground/[0.04] border border-border-primary text-[11px] font-mono">
+        <span className="text-foreground font-semibold">
           {activeNode ? activeNode.label : 'Interactive Graph'}
         </span>
         <span className="text-text-dim truncate ml-2">

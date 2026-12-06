@@ -1,13 +1,30 @@
-import { useState, useEffect } from 'react';
-import { Sun, Moon, Menu, X, Home, User, Briefcase, FolderOpen, Mail } from 'lucide-react';
+import { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { flushSync } from 'react-dom';
+import { motion, useReducedMotion } from 'motion/react';
+import { Sun, Moon, Menu, X, Home, FolderOpen, User, Briefcase, Mail } from 'lucide-react';
+import { useSmoothScroll } from '../hooks/useSmoothScroll';
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home', Icon: Home },
+  { id: 'projects', label: 'Projects', Icon: FolderOpen },
+  { id: 'experience', label: 'Experience', Icon: Briefcase },
+  { id: 'about', label: 'About', Icon: User },
+  { id: 'contact', label: 'Contact', Icon: Mail },
+];
 
 export default function Navbar() {
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('portfolio-theme') || 'light';
   });
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [pillRect, setPillRect] = useState(null);
+
+  const listRef = useRef(null);
+  const itemRefs = useRef({});
+  const prevSectionRef = useRef('home');
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollTo } = useSmoothScroll();
 
   useEffect(() => {
     const html = document.documentElement;
@@ -19,59 +36,130 @@ export default function Navbar() {
     localStorage.setItem('portfolio-theme', theme);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
+  useLayoutEffect(() => {
+    const sectionChanged = prevSectionRef.current !== activeSection;
+    prevSectionRef.current = activeSection;
 
-  // Sync scroll behavior (shrinking header)
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Scrollspy observer for active section links
-  useEffect(() => {
-    const sections = ['home', 'about', 'experience', 'projects', 'contact'];
-
-    const observerCallback = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
+    const measurePill = (animate = false) => {
+      const list = listRef.current;
+      const activeEl = itemRefs.current[activeSection];
+      if (!list || !activeEl) return;
+      const listRect = list.getBoundingClientRect();
+      const itemRect = activeEl.getBoundingClientRect();
+      if (itemRect.width === 0) return;
+      setPillRect({
+        x: itemRect.left - listRect.left,
+        width: itemRect.width,
+        animate,
       });
     };
 
-    const observerOptions = {
-      root: null,
-      rootMargin: '-30% 0px -50% 0px',
-      threshold: 0
-    };
+    const snapPill = () => measurePill(false);
 
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    measurePill(sectionChanged);
+    window.addEventListener('resize', snapPill, { passive: true });
+    const ro = typeof ResizeObserver !== 'undefined' && listRef.current ? new ResizeObserver(snapPill) : null;
+    if (ro && listRef.current) ro.observe(listRef.current);
 
-    sections.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) {
-        observer.observe(element);
-      }
+    let cancelled = false;
+    document.fonts?.ready?.then(() => {
+      if (!cancelled) snapPill();
     });
 
     return () => {
+      cancelled = true;
+      window.removeEventListener('resize', snapPill);
+      ro?.disconnect();
+    };
+  }, [activeSection]);
+
+  const toggleTheme = (e) => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    const supportsViewTransition =
+      typeof document !== 'undefined' &&
+      typeof document.startViewTransition === 'function';
+
+    if (!supportsViewTransition || prefersReducedMotion || !e?.currentTarget) {
+      setTheme(nextTheme);
+      return;
+    }
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const radius = Math.hypot(
+      Math.max(cx, window.innerWidth - cx),
+      Math.max(cy, window.innerHeight - cy)
+    );
+
+    const root = document.documentElement;
+    root.style.setProperty('--theme-cx', `${cx}px`);
+    root.style.setProperty('--theme-cy', `${cy}px`);
+    root.style.setProperty('--theme-r', `${radius}px`);
+    root.dataset.themeAnim = '1';
+
+    const transition = document.startViewTransition(() => {
+      root.classList.toggle('dark', nextTheme === 'dark');
+      flushSync(() => {
+        setTheme(nextTheme);
+      });
+    });
+
+    transition.finished.finally(() => {
+      delete root.dataset.themeAnim;
+    });
+  };
+
+  // Deterministic scrollspy synced with IntersectionObserver + scroll position
+  useEffect(() => {
+    const sections = ['home', 'projects', 'experience', 'about', 'contact'];
+
+    const syncActiveSection = () => {
+      if (window.scrollY < 48) {
+        setActiveSection('home');
+        return;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveSection('contact');
+        return;
+      }
+      const thresholdY = window.innerHeight * 0.35;
+      let current = 'home';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= thresholdY) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const observer = new IntersectionObserver(syncActiveSection, {
+      root: null,
+      rootMargin: '-25% 0px -55% 0px',
+      threshold: 0,
+    });
+    sections.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    });
+
+    syncActiveSection();
+    window.addEventListener('scroll', syncActiveSection, { passive: true });
+    window.addEventListener('resize', syncActiveSection, { passive: true });
+
+    return () => {
       observer.disconnect();
+      window.removeEventListener('scroll', syncActiveSection);
+      window.removeEventListener('resize', syncActiveSection);
     };
   }, []);
 
-  // Close mobile menu on scroll or click outside
+  // Close mobile menu on scroll or outside click
   useEffect(() => {
-    if (!isMobileMenuOpen) return;
+    if (!isMobileMenuOpen) return undefined;
 
-    const handleScrollClose = () => {
-      setIsMobileMenuOpen(false);
-    };
-
+    const handleScrollClose = () => setIsMobileMenuOpen(false);
     const handleOutsideClick = (e) => {
       const header = document.querySelector('header');
       if (header && !header.contains(e.target)) {
@@ -81,7 +169,6 @@ export default function Navbar() {
 
     window.addEventListener('scroll', handleScrollClose, { passive: true });
     document.addEventListener('click', handleOutsideClick);
-
     return () => {
       window.removeEventListener('scroll', handleScrollClose);
       document.removeEventListener('click', handleOutsideClick);
@@ -90,121 +177,143 @@ export default function Navbar() {
 
   const handleNavLinkClick = (e, id) => {
     e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollTo(`#${id}`, id === 'home' ? 0 : -88);
     setIsMobileMenuOpen(false);
   };
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-40 px-4 md:px-8 transition-all duration-500 ${isScrolled ? 'py-3' : 'py-5'}`}>
-      <div className={`max-w-5xl mx-auto px-6 py-2.5 rounded-full glass-panel flex items-center justify-between transition-all duration-500 ${isScrolled
-          ? 'shadow-lg shadow-black/20 dark:shadow-black/55 bg-bg-card/45 dark:bg-bg-card/25 border-text-primary/10'
-          : 'shadow-sm bg-bg-card/15 dark:bg-bg-card/5'
-        }`}>
-        {/* Brand Mark */}
-        <a
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          className="font-heading text-sm font-bold tracking-[0.2em] text-text-primary uppercase flex items-center gap-2.5 sm:gap-3 group"
-        >
-          <span className="w-8 h-8 rounded-lg border border-text-ghost/30 flex items-center justify-center text-text-primary font-bold text-xs group-hover:border-text-primary/60 group-hover:bg-text-primary/5 transition-all duration-300">R</span>
-          <span className="tracking-[0.15em] font-medium text-text-secondary text-xs">RAHUL</span>
-        </a>
-
-        {/* Links */}
-        <nav className="hidden md:flex items-center gap-8">
+    <header className="fixed left-0 right-0 top-6 z-40 px-4 pointer-events-none">
+      <div className="mx-auto w-full sm:w-fit max-w-full pointer-events-auto">
+        <div className="flex items-center justify-between sm:justify-center gap-1 rounded-full border border-border-primary bg-background/90 backdrop-blur-md p-1.5 shadow-sm">
+          {/* Compact mobile brand button (< 640px) */}
           <a
             href="#home"
-            onClick={(e) => handleNavLinkClick(e, 'home')}
-            className={`nav-link ${activeSection === 'home' ? 'active' : ''}`}
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo('#home', 0);
+              setIsMobileMenuOpen(false);
+            }}
+            aria-label="Rahul Raja Home"
+            className="sm:hidden focus-ring inline-flex items-center gap-2 pl-1 pr-2 py-0.5 rounded-full text-xs font-medium text-foreground"
           >
-            Home
+            <span className="w-7 h-7 rounded-full border border-border-primary bg-background flex items-center justify-center font-semibold text-xs">
+              R
+            </span>
+            <span className="tracking-tight font-medium">Rahul</span>
           </a>
-          <a
-            href="#about"
-            onClick={(e) => handleNavLinkClick(e, 'about')}
-            className={`nav-link ${activeSection === 'about' ? 'active' : ''}`}
-          >
-            About
-          </a>
-          <a
-            href="#experience"
-            onClick={(e) => handleNavLinkClick(e, 'experience')}
-            className={`nav-link ${activeSection === 'experience' ? 'active' : ''}`}
-          >
-            Experience
-          </a>
-          <a
-            href="#projects"
-            onClick={(e) => handleNavLinkClick(e, 'projects')}
-            className={`nav-link ${activeSection === 'projects' ? 'active' : ''}`}
-          >
-            Work
-          </a>
-          <a
-            href="#contact"
-            onClick={(e) => handleNavLinkClick(e, 'contact')}
-            className={`nav-link ${activeSection === 'contact' ? 'active' : ''}`}
-          >
-            Contact
-          </a>
-        </nav>
 
-        {/* Buttons */}
-        <div className="flex items-center gap-3">
-          {/* Theme Switcher */}
-          <button
-            onClick={toggleTheme}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-text-ghost hover:text-text-primary hover:bg-text-primary/5 transition-all border border-border-muted cursor-pointer"
-            aria-label="Toggle Theme"
-          >
-            {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
-          </button>
+          {/* Desktop / Tablet pill navigation (>= 640px) */}
+          <nav aria-label="Primary" className="hidden sm:block">
+            <ul ref={listRef} className="relative flex items-center gap-1">
+              {pillRect && (
+                <motion.span
+                  aria-hidden="true"
+                  initial={false}
+                  animate={{ x: pillRect.x, width: pillRect.width }}
+                  transition={
+                    pillRect.animate && !prefersReducedMotion
+                      ? { type: 'spring', stiffness: 380, damping: 32 }
+                      : { duration: 0 }
+                  }
+                  style={{ left: 0, top: 0, bottom: 0 }}
+                  className="absolute rounded-full bg-foreground/5 ring-1 ring-border-primary pointer-events-none"
+                />
+              )}
+              {NAV_ITEMS.map(({ id, label }) => {
+                const isActive = activeSection === id;
+                return (
+                  <li
+                    key={id}
+                    ref={(el) => {
+                      itemRefs.current[id] = el;
+                    }}
+                    className="relative"
+                  >
+                    <a
+                      href={`#${id}`}
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={(e) => handleNavLinkClick(e, id)}
+                      className="focus-ring relative inline-flex cursor-pointer items-center justify-center rounded-full px-3.5 md:px-4 py-1.5 text-sm font-medium transition-colors duration-300"
+                    >
+                      <span
+                        className={
+                          isActive
+                            ? 'relative z-10 text-foreground'
+                            : 'relative z-10 text-text-ghost hover:text-foreground'
+                        }
+                      >
+                        {label}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-          {/* Mobile Navigation Toggle */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-text-ghost hover:text-text-primary hover:bg-text-primary/5 transition-all border border-border-muted cursor-pointer"
-            aria-label="Toggle Menu"
-          >
-            {isMobileMenuOpen ? <X size={14} /> : <Menu size={14} />}
-          </button>
+          {/* Theme toggle + mobile menu trigger */}
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              aria-pressed={theme === 'dark'}
+              className="focus-ring relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-background ring-1 ring-border-primary transition-colors hover:bg-muted"
+            >
+              <span aria-hidden="true" className="relative h-4 w-4">
+                <Sun
+                  className={`absolute inset-0 h-4 w-4 text-foreground transition-all duration-300 ${
+                    theme === 'dark' ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0'
+                  }`}
+                />
+                <Moon
+                  className={`absolute inset-0 h-4 w-4 text-foreground transition-all duration-300 ${
+                    theme === 'light' ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-0 opacity-0'
+                  }`}
+                />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle Menu"
+              aria-expanded={isMobileMenuOpen}
+              className="sm:hidden focus-ring inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-background ring-1 ring-border-primary text-foreground hover:bg-muted transition-colors"
+            >
+              {isMobileMenuOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Dropdown Menu (< 640px) */}
+        {isMobileMenuOpen && (
+          <nav
+            aria-label="Mobile navigation"
+            className="mt-2.5 p-2 rounded-2xl border border-border-primary bg-background/95 backdrop-blur-md shadow-lg flex flex-col gap-1 sm:hidden"
+          >
+            {NAV_ITEMS.map(({ id, label, Icon }) => {
+              const isActive = activeSection === id;
+              return (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => handleNavLinkClick(e, id)}
+                  className={`focus-ring px-3.5 py-2.5 rounded-xl transition-colors flex items-center gap-3 text-sm font-medium ${
+                    isActive
+                      ? 'bg-foreground/5 text-foreground'
+                      : 'text-text-ghost hover:bg-foreground/5 hover:text-foreground'
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{label}</span>
+                </a>
+              );
+            })}
+          </nav>
+        )}
       </div>
-
-      {/* Mobile Navigation Menu */}
-      {isMobileMenuOpen && (
-        <div className="max-w-5xl mx-auto mt-3 px-6 py-4 rounded-2xl glass-panel shadow-xl flex flex-col gap-1 md:hidden transition-all duration-300">
-          {[
-            { id: 'home', label: 'Home', Icon: Home },
-            { id: 'about', label: 'About', Icon: User },
-            { id: 'experience', label: 'Experience', Icon: Briefcase },
-            { id: 'projects', label: 'Work', Icon: FolderOpen },
-            { id: 'contact', label: 'Contact', Icon: Mail },
-          ].map(({ id, label, Icon }) => {
-            const isActive = activeSection === id;
-            return (
-              <a
-                key={id}
-                href={`#${id}`}
-                onClick={(e) => handleNavLinkClick(e, id)}
-                className={`px-4 py-3 rounded-xl transition-all duration-200 flex items-center gap-3 text-xs uppercase tracking-widest ${
-                  isActive
-                    ? 'bg-text-primary/[0.06] text-text-primary font-semibold'
-                    : 'hover:bg-text-primary/5 text-text-ghost hover:text-text-primary font-medium'
-                }`}
-              >
-                <Icon size={12} className={isActive ? 'opacity-80' : 'opacity-40'} /> {label}
-              </a>
-            );
-          })}
-        </div>
-      )}
     </header>
   );
 }

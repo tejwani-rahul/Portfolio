@@ -1,77 +1,113 @@
-import { useState } from 'react';
-import { Copy, Check, Mail } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
+import ContactCopyButton from './ContactCopyButton';
+import { FadeIn } from './MotionPrimitives';
+import ShaderFlow from './ShaderFlow';
+import { useSmoothScroll } from '../hooks/useSmoothScroll';
+
+const CARD_FADE_MASK =
+  'radial-gradient(ellipse 90% 110% at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 40%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.4) 90%, rgba(0,0,0,0.15) 100%)';
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);
+  const { scrollTo } = useSmoothScroll();
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText("rahul.tejwani.456@gmail.com").then(() => {
-      setCopied(true);
-      setTimeout(() => {
-        setCopied(false);
-      }, 2000);
-    }).catch(err => {
-      console.error('Failed to copy email: ', err);
-    });
+  const scrollToProjects = (e) => {
+    e.preventDefault();
+    scrollTo('#projects', -88);
   };
 
   return (
-    <section id="contact" className="relative py-24 md:py-32 border-t border-border-primary/40 px-4 md:px-8">
-      <div className="max-w-3xl mx-auto">
-        <div data-reveal="scale-up" className="bento-card p-8 sm:p-16 text-center relative overflow-hidden">
-
-          <div data-reveal="fade-up" data-delay="50">
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <div className="section-line"></div>
-              <span className="text-text-ghost font-medium tracking-[0.2em] uppercase text-[10px]">Get In Touch</span>
-              <div className="section-line" style={{ transform: 'scaleX(-1)' }}></div>
+    <section id="contact" className="relative mt-12 sm:mt-20 pb-12 sm:pb-16 mx-auto w-full max-w-[1100px] px-6 sm:px-10">
+      <FadeIn>
+        <div className="relative w-full overflow-hidden rounded-[2rem] border border-border-primary bg-background p-1.5 shadow-sm">
+          <div className="relative w-full overflow-hidden rounded-[1.6rem]">
+            {/* WebGL ShaderFlow backdrop faded with radial mask matching reference */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-45 dark:opacity-25"
+              style={{
+                WebkitMaskImage: CARD_FADE_MASK,
+                maskImage: CARD_FADE_MASK,
+              }}
+            >
+              <ShaderFlow scale={3} brightness={3} darkBrightness={2} lazy />
             </div>
-            <h2 className="text-3xl sm:text-5xl font-bold text-text-primary mb-6 leading-none uppercase">
-              LET'S COLLABORATE
-            </h2>
-            <p className="max-w-lg mx-auto text-sm text-text-dim mb-10 leading-relaxed font-light">
-              Open to Software Engineering, Full-Stack, AI Engineering, and AI Operations roles. Get in touch directly using the channels below.
-            </p>
-          </div>
 
-          {/* Copy Email Widget */}
-          <div data-reveal="fade-up" data-delay="100" className="flex flex-col items-center gap-4 mb-10">
-            <div className="inline-flex items-center gap-3 p-1.5 pl-4 bg-bg-deep border border-border-primary rounded-full max-w-full min-w-0">
-              <span className="text-xs font-medium text-text-dim select-all truncate font-mono min-w-0">rahul.tejwani.456@gmail.com</span>
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="btn-press group/btn relative w-9 h-9 shrink-0 rounded-full bg-bg-card text-text-ghost hover:text-text-primary hover:bg-text-primary/10 active:scale-95 transition-all border border-border-muted flex items-center justify-center cursor-pointer"
-                aria-label="Copy Email"
-              >
-                {!copied ? (
-                  <Copy size={12} />
-                ) : (
-                  <Check size={12} className="text-text-primary" />
-                )}
+            <div className="relative z-10 grid grid-cols-1 gap-8 p-6 sm:gap-10 sm:p-7 md:grid-cols-[1.2fr_1fr] md:items-stretch md:gap-6 md:p-8 text-left">
+              {/* Left Column: Serif Heading, Availability Copy & Animated CTAs */}
+              <div className="flex flex-col justify-between gap-5">
+                <div>
+                  <h2 className="font-serif text-[2.25rem] sm:text-[2.75rem] lg:text-[3.25rem] font-medium text-foreground mb-4 leading-[1.05] tracking-tight">
+                    Let&rsquo;s connect
+                  </h2>
+                  <p className="max-w-[32ch] text-[18px] sm:text-[21px] text-text-dim leading-[1.4] tracking-tight font-normal mb-2">
+                    Open to Software Engineering, Full-Stack, and AI/ML Developer roles. Get in touch.
+                  </p>
+                </div>
 
-                {/* Tooltip */}
-                <span className={`absolute -top-10 left-1/2 transform -translate-x-1/2 px-2.5 py-1 text-[10px] font-medium text-bg-pure bg-text-primary rounded-md shadow-md transition-all duration-200 pointer-events-none whitespace-nowrap opacity-0 scale-95 ${copied ? 'opacity-100 scale-100' : 'group-hover/btn:opacity-100 group-hover/btn:scale-100'}`}>
-                  {copied ? 'Copied!' : 'Copy Email'}
-                </span>
-              </button>
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <ContactCopyButton />
+
+                  <a
+                    href="#projects"
+                    onClick={scrollToProjects}
+                    className="focus-ring group h-11 px-5 rounded-xl border border-border-primary bg-background text-sm font-medium text-foreground hover:bg-foreground/5 hover:border-border-secondary transition-colors duration-300 inline-flex items-center gap-2 whitespace-nowrap shadow-xs"
+                  >
+                    See projects{' '}
+                    <ArrowRight
+                      size={15}
+                      className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
+              </div>
+
+              {/* Right Column: Inset Direct Channel Icons & Availability Panel */}
+              <div className="rounded-[1.1rem] border border-border-primary bg-background p-6 sm:p-8 flex flex-col items-center justify-center gap-6 text-center">
+                <div className="flex items-center justify-center gap-3">
+                  <a
+                    href="mailto:rahul.tejwani.456@gmail.com"
+                    aria-label="Email (rahul.tejwani.456@gmail.com)"
+                    title="Email (rahul.tejwani.456@gmail.com)"
+                    className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-primary bg-background text-foreground hover:bg-muted hover:border-border-secondary transition-colors duration-200"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/rahultejwani"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn (Rahul Raja Tejwani)"
+                    title="LinkedIn (Rahul Raja Tejwani)"
+                    className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-primary bg-background hover:bg-muted hover:border-border-secondary transition-colors duration-200"
+                  >
+                    <img src="/icons/linkedin.svg" alt="" aria-hidden="true" className="h-4 w-4 object-contain" />
+                  </a>
+                  <a
+                    href="https://github.com/tejwani-rahul"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub (tejwani-rahul)"
+                    title="GitHub (@tejwani-rahul)"
+                    className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-primary bg-background hover:bg-muted hover:border-border-secondary transition-colors duration-200"
+                  >
+                    <img src="/icons/github.svg" alt="" aria-hidden="true" className="h-4 w-4 object-contain dark:invert" />
+                  </a>
+                </div>
+
+                <div className="flex flex-col items-center gap-1">
+                  <p className="text-[13px] tracking-tight text-text-dim font-medium">
+                    &copy; 2026 Rahul Raja Tejwani
+                  </p>
+                  <p className="text-xs tracking-tight text-text-ghost">
+                    Remote &middot; On-Site &middot; Open to Work
+                  </p>
+                </div>
+              </div>
             </div>
-          </div>
-
-          {/* Channels links */}
-          <div data-reveal="fade-up" data-delay="150" className="flex flex-row flex-wrap justify-center items-center gap-3">
-            <a href="mailto:rahul.tejwani.456@gmail.com" className="btn-press px-6 py-3 bg-transparent text-text-secondary border border-border-muted font-medium rounded-lg transition-all hover:-translate-y-0.5 hover:border-[#ea4335] hover:bg-[#ea4335]/5 flex items-center gap-2 text-xs tracking-wide group">
-              <Mail size={12} className="text-[#ea4335] group-hover:text-text-primary transition-colors" /> Email
-            </a>
-            <a href="https://www.linkedin.com/in/rahultejwani" target="_blank" rel="noopener noreferrer" className="btn-press px-6 py-3 bg-transparent text-text-secondary border border-border-muted font-medium rounded-lg transition-all hover:-translate-y-0.5 hover:border-[#0a66c2] hover:bg-[#0a66c2]/5 flex items-center gap-2 text-xs tracking-wide group">
-              <img src="/icons/linkedin.svg" alt="LinkedIn" className="w-3.5 h-3.5 object-contain" /> LinkedIn
-            </a>
-            <a href="https://github.com/tejwani-rahul" target="_blank" rel="noopener noreferrer" className="btn-press px-6 py-3 bg-transparent text-text-secondary border border-border-muted font-medium rounded-lg transition-all hover:-translate-y-0.5 hover:border-text-primary hover:bg-text-primary/5 flex items-center gap-2 text-xs tracking-wide group">
-              <img src="/icons/github.svg" alt="GitHub" className="w-3.5 h-3.5 object-contain dark:invert" /> GitHub
-            </a>
           </div>
         </div>
-      </div>
+      </FadeIn>
     </section>
   );
 }

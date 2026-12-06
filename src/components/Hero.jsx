@@ -1,116 +1,110 @@
-import { ArrowRight, FileDown } from 'lucide-react';
+import { ArrowRight, FileDown, Mail } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
+import { FadeIn, ScaleUnblur } from './MotionPrimitives';
+import { useSmoothScroll } from '../hooks/useSmoothScroll';
 
 export default function Hero() {
+  const { scrollTo } = useSmoothScroll();
+  const prefersReducedMotion = useReducedMotion();
+
+  const scrollToContact = (e) => {
+    e.preventDefault();
+    scrollTo('#contact', -88);
+  };
+
   const scrollToProjects = (e) => {
     e.preventDefault();
-    const projectsSection = document.getElementById('projects');
-    if (projectsSection) {
-      projectsSection.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollTo('#projects', -88);
   };
 
   return (
-    <section id="home" className="hero-section relative min-h-screen flex items-center justify-center pt-28 md:pt-36 pb-16 md:pb-24 px-4 md:px-8">
-      <div className="hero-grid max-w-5xl mx-auto w-full z-10 flex flex-col items-center text-center">
+    <section
+      id="home"
+      className="hero-section relative min-h-[min(100svh,840px)] flex items-center pt-38 sm:pt-28 pb-10 sm:pb-14 px-6 sm:px-10"
+    >
+      <div className="hero-grid max-w-[1100px] mx-auto w-full z-10 grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-12">
 
         {/* Editorial Typography Column */}
-        <div className="hero-text-col flex flex-col items-center text-center w-full">
-          {/* Status Badge */}
-          <div data-reveal="fade-up" data-delay="0" className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-[10px] uppercase tracking-[0.2em] font-medium bg-text-primary/[0.03] text-text-dim border border-border-primary mb-6 sm:mb-8">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-600 dark:bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-600 dark:bg-emerald-400"></span>
-            </span>
-            Available for Work
+        <FadeIn className="hero-text-col flex flex-col items-start text-left gap-4 w-full">
+          {/* Warm Greeting + Availability indicator */}
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-lg sm:text-[20px] leading-tight tracking-tight font-medium text-foreground">
+              Hey <span aria-hidden="true" className="mx-0.5">&#128075;</span>, I&rsquo;m Rahul
+            </p>
+            <a
+              href="#contact"
+              onClick={scrollToContact}
+              className="focus-ring inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-foreground/[0.03] dark:bg-foreground/[0.06] text-text-dim border border-border-primary hover:text-foreground hover:border-border-secondary transition-colors duration-200"
+            >
+              <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                {!prefersReducedMotion && (
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-600 dark:bg-emerald-400 opacity-75"></span>
+                )}
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-600 dark:bg-emerald-400"></span>
+              </span>
+              Available for work
+            </a>
           </div>
 
-          {/* Huge Headline */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-4 leading-[0.95] text-text-primary uppercase font-heading">
-            RAHUL RAJA
+          {/* Balanced Editorial Headline */}
+          <h1 className="font-heading text-[clamp(1.75rem,8.4vw,2.75rem)] md:text-[2.4rem] lg:text-[3.2rem] font-medium leading-[1.08] tracking-tight text-foreground">
+            <span className="block">Full-stack developer</span>
+            <span className="block">&amp; AI/ML builder</span>
           </h1>
 
-          {/* Role line with accent (dash shows when left-aligned on desktop/landscape) */}
-          <div data-reveal="fade-up" data-delay="160" className="hero-role-row flex items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8">
-            <div className="section-line hero-left-accent-line hidden shrink-0"></div>
-            <span className="text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.18em] sm:tracking-[0.26em] font-medium text-text-ghost text-center">
-              Full Stack Developer &amp; AI/ML Engineer
-            </span>
-          </div>
-
-          {/* Short Description */}
-          <p data-reveal="fade-up" data-delay="240" className="max-w-xl text-sm sm:text-base md:text-lg text-text-dim mb-8 sm:mb-10 leading-relaxed font-light">
+          {/* Calm Narrative Description */}
+          <p className="max-w-[42ch] text-base sm:text-[18.5px] text-text-dim leading-[1.45] tracking-tight font-normal">
             I build full-stack applications with React, Next.js, Node.js, and Python, integrating LLMs, RAG pipelines, and multi-agent workflows into reliable systems.
           </p>
 
-          {/* Action Row */}
-          <div data-reveal="fade-up" data-delay="320" className="hero-action-row flex flex-col sm:flex-row sm:flex-wrap justify-center items-center gap-3 w-full mb-4">
-            <div className="grid grid-cols-2 sm:flex items-center gap-3 w-full max-w-[320px] sm:w-auto sm:max-w-none">
-              <a
-                href="#projects"
-                onClick={scrollToProjects}
-                className="btn-press px-4 sm:px-7 py-3 bg-text-primary text-bg-pure font-semibold rounded-lg hover:bg-text-secondary hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 text-sm tracking-wide whitespace-nowrap"
-              >
-                View Work <ArrowRight size={14} className="ml-0.5 shrink-0" />
-              </a>
-              <a
-                href="https://drive.google.com/uc?export=download&id=1HSw-zrNUblHInZHOwKa2Au6XCxvcq69J"
-                download="Rahul_Raja_Resume.pdf"
-                className="btn-press px-4 sm:px-7 py-3 bg-transparent text-text-secondary border border-border-muted font-medium rounded-lg hover:border-text-primary hover:bg-text-primary/[0.03] hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 text-sm tracking-wide whitespace-nowrap"
-              >
-                <FileDown size={14} className="text-text-ghost shrink-0" /> Resume
-              </a>
-            </div>
-            <div className="grid grid-cols-2 sm:flex items-center gap-3 sm:gap-2.5 w-full max-w-[320px] sm:w-auto sm:max-w-none">
-              <a
-                href="https://github.com/tejwani-rahul"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub (tejwani-rahul)"
-                title="GitHub (@tejwani-rahul)"
-                className="btn-press h-10 sm:w-11 sm:h-11 px-4 sm:px-0 rounded-lg border border-border-muted flex items-center justify-center gap-2 text-xs font-medium text-text-dim hover:text-text-primary hover:border-text-primary hover:bg-text-primary/[0.04] hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <img src="/icons/github.svg" alt="" aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain dark:invert shrink-0" />
-                <span className="sm:hidden">GitHub</span>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/rahultejwani"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn (Rahul Raja Tejwani)"
-                title="LinkedIn (Rahul Raja Tejwani)"
-                className="btn-press h-10 sm:w-11 sm:h-11 px-4 sm:px-0 rounded-lg border border-border-muted flex items-center justify-center gap-2 text-xs font-medium text-text-dim hover:text-text-primary hover:border-[#0a66c2] hover:bg-[#0a66c2]/[0.06] hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <img src="/icons/linkedin.svg" alt="" aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain shrink-0" />
-                <span className="sm:hidden">LinkedIn</span>
-              </a>
-            </div>
-          </div>
+          {/* Action Row: Primary Contact, Secondary View Work, Tertiary Resume link */}
+          <div className="hero-action-row mt-2 flex flex-wrap items-center gap-3 w-full">
+            <a
+              href="#contact"
+              onClick={scrollToContact}
+              className="focus-ring h-11 px-5 rounded-xl bg-foreground text-sm font-medium text-background hover:opacity-90 transition-opacity duration-300 inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
+            >
+              <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Contact</span>
+            </a>
 
-          {/* Proof Strip */}
-          <div data-reveal="fade-up" data-delay="360" className="hero-proof-row mt-4 mb-8 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-text-ghost">
-            <span>9+ Shipped Systems</span>
-            <span aria-hidden="true" className="opacity-40">&middot;</span>
-            <span>Full-Stack &amp; AI/ML</span>
-            <span aria-hidden="true" className="opacity-40">&middot;</span>
-            <span>BS CS Graduate</span>
-          </div>
-        </div>
+            <a
+              href="#projects"
+              onClick={scrollToProjects}
+              className="focus-ring group h-11 px-5 rounded-xl border border-border-primary bg-background text-sm font-medium text-foreground hover:bg-muted hover:border-border-secondary transition-colors duration-300 inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-xs"
+            >
+              View Work <ArrowRight size={15} className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+            </a>
 
-        {/* Profile Image Frame — Centered below on portrait, side-by-side on landscape/desktop */}
-        <div className="hero-image-col w-full flex justify-center">
-          <div className="hero-image-frame relative w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] aspect-square md:aspect-[4/5] rounded-[2rem] border border-border-primary/80 overflow-hidden bg-bg-pure group shadow-[0_0_50px_rgba(255,255,255,0.01)] hover:border-text-ghost/30 hover:shadow-[0_0_50px_rgba(255,255,255,0.03)] transition-all duration-700">
-            {/* Portrait Image */}
-            <img
-              src="/assets/images/profile.webp"
-              alt="Rahul Raja Tejwani"
-              decoding="async"
-              fetchPriority="high"
-              className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 select-none"
-            />
-            {/* Subtle edge scrim — light & airy in Light Mode, deeper blend in Dark Mode */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent dark:from-black/75 dark:via-black/20"></div>
+            <a
+              href="https://drive.google.com/uc?export=download&id=1HSw-zrNUblHInZHOwKa2Au6XCxvcq69J"
+              download="Rahul_Raja_Resume.pdf"
+              aria-label="Download Resume"
+              title="Download Resume"
+              className="focus-ring group h-11 px-3.5 rounded-xl text-sm font-medium text-text-dim hover:text-foreground hover:bg-foreground/[0.05] transition-colors duration-300 inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+            >
+              <FileDown size={15} className="shrink-0 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
+              <span>Resume</span>
+            </a>
           </div>
-        </div>
+        </FadeIn>
+
+        {/* Portrait Image Column — Full-color square card matching user preference */}
+        <ScaleUnblur className="hero-image-col w-full flex justify-center md:justify-end">
+          <div className="hero-image-frame relative w-full max-w-[360px] sm:max-w-[400px] md:max-w-[420px] aspect-square rounded-[2rem] border border-border-primary bg-background p-1.5 shadow-sm group hover:border-border-secondary transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+            <div className="relative h-full w-full overflow-hidden rounded-[1.6rem] bg-bg-deep">
+              <img
+                src="/assets/images/profile.webp"
+                alt="Rahul Raja Tejwani"
+                width="563"
+                height="563"
+                decoding="async"
+                fetchPriority="high"
+                className="w-full h-full object-cover object-center transform group-hover:scale-[1.03] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] select-none"
+              />
+            </div>
+          </div>
+        </ScaleUnblur>
 
       </div>
     </section>
