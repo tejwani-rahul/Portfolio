@@ -16,7 +16,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative mt-12 sm:mt-20 pb-12 sm:pb-16 mx-auto w-full max-w-[1100px] px-6 sm:px-10">
+    <section id="contact" className="relative mt-12 sm:mt-20 pb-[clamp(5.5rem,15svh,8.5rem)] md:pb-[clamp(8rem,26svh,16rem)] mx-auto w-full max-w-[1100px] px-6 sm:px-10">
       <FadeIn>
         <div className="relative w-full overflow-hidden rounded-[2rem] border border-border-primary bg-background p-1.5 shadow-sm">
           <div className="relative w-full overflow-hidden rounded-[1.6rem]">
@@ -44,13 +44,13 @@ export default function Contact() {
                   </p>
                 </div>
 
-                <div className="mt-2 flex flex-wrap items-center gap-3">
+                <div className="mt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                   <ContactCopyButton />
 
                   <a
                     href="#projects"
                     onClick={scrollToProjects}
-                    className="focus-ring group h-11 px-5 rounded-xl border border-border-primary bg-background text-sm font-medium text-foreground hover:bg-foreground/5 hover:border-border-secondary transition-colors duration-300 inline-flex items-center gap-2 whitespace-nowrap shadow-xs"
+                    className="focus-ring group h-11 w-full sm:w-auto px-5 rounded-xl border border-border-primary bg-background text-sm font-medium text-foreground hover:bg-foreground/5 hover:border-border-secondary transition-colors duration-300 inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-xs"
                   >
                     See projects{' '}
                     <ArrowRight

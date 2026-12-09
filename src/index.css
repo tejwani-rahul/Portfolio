@@ -216,59 +216,33 @@ html[data-theme-anim="1"]::view-transition-new(root) {
 }
 
 /* === ARCHITECTURAL VIEWPORT FRAME === */
-.site-frame {
+.site-frame-mask {
   display: block;
   position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 600px;
   z-index: 9990;
+  overflow: hidden;
   pointer-events: none;
-  background-color: var(--frame);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 94%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 94%);
 }
 
-.site-frame--top {
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 10px;
-}
-
-.site-frame--left {
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: 10px;
-}
-
-.site-frame--right {
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 10px;
-}
-
-.site-corner {
-  display: block;
+.site-frame-cutout {
   position: absolute;
-  z-index: 9989;
-  pointer-events: none;
-  color: var(--frame);
-}
-
-.site-corner--top-left {
-  transform: rotate(90deg);
   top: 10px;
   left: 10px;
-}
-
-.site-corner--top-right {
-  top: 10px;
   right: 10px;
-  transform: rotate(180deg);
+  bottom: -48px;
+  border-top-left-radius: 36px;
+  border-top-right-radius: 36px;
+  box-shadow: 0 0 0 48px var(--frame);
 }
 
 @media (max-width: 850px) {
-
-  .site-frame,
-  .site-corner {
+  .site-frame-mask {
     display: none;
   }
 }
@@ -319,6 +293,7 @@ html[data-theme-anim="1"]::view-transition-new(root) {
   }
 
   #root {
+    position: relative;
     overflow-x: hidden;
     max-width: 100%;
     width: 100%;

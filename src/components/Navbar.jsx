@@ -20,6 +20,8 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
   const [pillRect, setPillRect] = useState(null);
 
+  const headerRef = useRef(null);
+  const menuBtnRef = useRef(null);
   const listRef = useRef(null);
   const itemRefs = useRef({});
   const prevSectionRef = useRef('home');
@@ -165,23 +167,35 @@ export default function Navbar() {
     };
   }, []);
 
-  // Close mobile menu on scroll or outside click
+  // Close mobile menu on meaningful scroll (>24px to ignore touch micro-scroll), outside pointerdown, or Escape
   useEffect(() => {
     if (!isMobileMenuOpen) return undefined;
 
-    const handleScrollClose = () => setIsMobileMenuOpen(false);
-    const handleOutsideClick = (e) => {
-      const header = document.querySelector('header');
-      if (header && !header.contains(e.target)) {
+    const openScrollY = window.scrollY;
+    const handleScrollClose = () => {
+      if (Math.abs(window.scrollY - openScrollY) > 24) {
         setIsMobileMenuOpen(false);
+      }
+    };
+    const handleOutsidePointer = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+        menuBtnRef.current?.focus();
       }
     };
 
     window.addEventListener('scroll', handleScrollClose, { passive: true });
-    document.addEventListener('click', handleOutsideClick);
+    document.addEventListener('pointerdown', handleOutsidePointer);
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('scroll', handleScrollClose);
-      document.removeEventListener('click', handleOutsideClick);
+      document.removeEventListener('pointerdown', handleOutsidePointer);
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isMobileMenuOpen]);
 
@@ -192,7 +206,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed left-0 right-0 top-6 z-40 px-4 pointer-events-none">
+    <header ref={headerRef} className="fixed left-0 right-0 top-6 z-50 px-4 pointer-events-none">
       <div className="mx-auto w-full sm:w-fit max-w-full pointer-events-auto">
         <div className="flex items-center justify-between sm:justify-center gap-1 rounded-full border border-border-primary bg-background/90 backdrop-blur-md p-1.5 shadow-sm">
           {/* Compact mobile brand button (< 640px) */}
@@ -204,9 +218,9 @@ export default function Navbar() {
               setIsMobileMenuOpen(false);
             }}
             aria-label="Rahul Raja Home"
-            className="sm:hidden focus-ring inline-flex items-center gap-2 pl-1 pr-2 py-0.5 rounded-full text-xs font-medium text-foreground"
+            className="sm:hidden focus-ring inline-flex min-h-[38px] items-center gap-2.5 pr-3 rounded-full text-[13px] font-medium text-foreground touch-manipulation"
           >
-            <span className="w-7 h-7 rounded-full border border-border-primary bg-background flex items-center justify-center font-semibold text-xs">
+            <span className="w-[38px] h-[38px] rounded-full border border-border-primary bg-background flex items-center justify-center font-semibold text-[13px]">
               R
             </span>
             <span className="tracking-tight font-medium">Rahul</span>
@@ -262,13 +276,13 @@ export default function Navbar() {
           </nav>
 
           {/* Theme toggle + mobile menu trigger */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2 sm:gap-1.5">
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               aria-pressed={theme === 'dark'}
-              className="focus-ring relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-background ring-1 ring-border-primary transition-colors hover:bg-muted"
+              className="focus-ring relative inline-flex h-[38px] w-[38px] sm:h-8 sm:w-8 cursor-pointer items-center justify-center rounded-full bg-background ring-1 ring-border-primary transition-colors hover:bg-muted touch-manipulation"
             >
               <span aria-hidden="true" className="relative h-4 w-4">
                 <Sun
@@ -285,13 +299,15 @@ export default function Navbar() {
             </button>
 
             <button
+              ref={menuBtnRef}
               type="button"
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-              aria-label="Toggle Menu"
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isMobileMenuOpen}
-              className="sm:hidden focus-ring inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-background ring-1 ring-border-primary text-foreground hover:bg-muted transition-colors"
+              aria-controls="mobile-nav-menu"
+              className="sm:hidden focus-ring inline-flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full bg-background ring-1 ring-border-primary text-foreground hover:bg-muted transition-colors touch-manipulation"
             >
-              {isMobileMenuOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
+              {isMobileMenuOpen ? <X className="h-4.5 w-4.5" aria-hidden="true" /> : <Menu className="h-4.5 w-4.5" aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -299,6 +315,7 @@ export default function Navbar() {
         {/* Mobile Dropdown Menu (< 640px) */}
         {isMobileMenuOpen && (
           <nav
+            id="mobile-nav-menu"
             aria-label="Mobile navigation"
             className="mt-2.5 p-2 rounded-2xl border border-border-primary bg-background/95 backdrop-blur-md shadow-lg flex flex-col gap-1 sm:hidden"
           >
@@ -310,7 +327,7 @@ export default function Navbar() {
                   href={`#${id}`}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => handleNavLinkClick(e, id)}
-                  className={`focus-ring px-3.5 py-2.5 rounded-xl transition-colors flex items-center gap-3 text-sm font-medium ${
+                  className={`focus-ring min-h-11 px-3.5 py-2.5 rounded-xl transition-colors flex items-center gap-3 text-sm font-medium touch-manipulation ${
                     isActive
                       ? 'bg-foreground/5 text-foreground'
                       : 'text-text-ghost hover:bg-foreground/5 hover:text-foreground'

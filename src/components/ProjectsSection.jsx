@@ -115,6 +115,10 @@ export default function ProjectsSection() {
 
   const safeMobileIndex = totalProjects > 0 ? Math.min(mobileIndex, totalProjects - 1) : 0;
   const activeMobileProject = filteredProjects[safeMobileIndex];
+  const visibleDotCount = Math.min(totalProjects, 5);
+  const dotWindowStart = Math.max(0, Math.min(safeMobileIndex - 2, totalProjects - visibleDotCount));
+  const dotWindowEnd = dotWindowStart + visibleDotCount;
+  const visibleDotSlides = filteredProjects.slice(dotWindowStart, dotWindowEnd);
 
   const handleMobilePrev = () => {
     if (totalProjects <= 1) return;
@@ -184,11 +188,11 @@ export default function ProjectsSection() {
             My projects
           </h2>
           <p className="max-w-[40ch] text-base sm:text-[18px] text-text-dim leading-[1.45] tracking-tight font-normal">
-            Web platforms, LLM systems, desktop software, and computer vision work.
+            Web platforms, LLM systems, automations, desktop software, and computer vision work.
           </p>
 
-          {/* Minimalist Category Filter Pills (wraps cleanly on narrow mobile) */}
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-full">
+          {/* Minimalist Category Filter Pills (single row down to compact phones, wraps safely <340px) */}
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-1 min-[380px]:gap-1.5 sm:gap-2 max-w-full">
             {CATEGORIES.map((cat) => {
               const count = getCategoryCount(cat.id);
               const isActive = activeCategory === cat.id;
@@ -198,13 +202,22 @@ export default function ProjectsSection() {
                   key={cat.id}
                   type="button"
                   onClick={() => handleCategoryChange(cat.id)}
-                  className={`focus-ring btn-press px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 flex items-center gap-1.5 cursor-pointer border whitespace-nowrap shrink-0 ${isActive
+                  className={`focus-ring btn-press min-h-7 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-all duration-300 inline-flex items-center gap-1 sm:gap-1.5 cursor-pointer border whitespace-nowrap shrink-0 ${isActive
                     ? 'bg-foreground text-background border-foreground shadow-xs'
                     : 'bg-background text-text-dim border-border-primary hover:border-border-secondary hover:text-foreground'
                     }`}
                 >
-                  <span>{cat.label}</span>
-                  <span className={`text-[11px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-background/20 text-background font-semibold' : 'bg-muted text-text-ghost'
+                  {cat.id === 'all' ? (
+                    <>
+                      <span className="sm:hidden">All</span>
+                      <span className="hidden sm:inline">{cat.label}</span>
+                    </>
+                  ) : (
+                    <span>{cat.label}</span>
+                  )}
+                  <span className={`px-1 rounded-full tabular-nums text-[10px] sm:px-1.5 sm:text-[11px] ${isActive
+                    ? 'bg-background/20 text-background font-semibold'
+                    : 'bg-muted text-text-ghost'
                     }`}>
                     {count}
                   </span>
@@ -220,7 +233,7 @@ export default function ProjectsSection() {
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="project-card-enter grid grid-cols-1 min-h-[380px] min-[480px]:min-h-[420px] sm:min-h-[460px]"
+              className="project-card-enter grid grid-cols-1 min-h-[430px] min-[480px]:min-h-[460px] sm:min-h-[490px]"
               key={`mobile-${activeCategory}-${activeMobileProject.id}`}
             >
               <ProjectCard project={activeMobileProject} onOpenCaseStudy={handleOpenCaseStudy} />
@@ -233,29 +246,37 @@ export default function ProjectsSection() {
                     type="button"
                     onClick={handleMobilePrev}
                     aria-label="Previous project"
-                    className="btn-press w-9 h-9 rounded-full border border-border-muted bg-bg-card text-text-secondary hover:text-text-primary hover:border-text-primary flex items-center justify-center shrink-0 transition-all cursor-pointer"
+                    className="focus-ring btn-press w-11 h-11 rounded-full border border-border-muted bg-bg-card text-text-secondary hover:text-text-primary hover:border-text-primary flex items-center justify-center shrink-0 transition-all cursor-pointer"
                   >
                     <ChevronLeft size={16} />
                   </button>
 
-                  <div className="flex items-center justify-center flex-wrap" role="tablist" aria-label="Project slides">
-                    {filteredProjects.map((proj, idx) => {
+                  <div className="flex items-center justify-center flex-nowrap" role="tablist" aria-label="Project slides">
+                    {visibleDotSlides.map((proj, offset) => {
+                      const idx = dotWindowStart + offset;
                       const isSelected = idx === safeMobileIndex;
+                      const isTrimmedEdge =
+                        !isSelected &&
+                        ((offset === 0 && dotWindowStart > 0) ||
+                          (offset === visibleDotSlides.length - 1 && dotWindowEnd < totalProjects));
+
                       return (
                         <button
                           key={proj.id}
                           type="button"
                           role="tab"
                           aria-selected={isSelected}
-                          aria-label={`View ${proj.title}`}
+                          aria-label={`View ${proj.title} (${idx + 1} of ${totalProjects})`}
                           onClick={() => setMobileIndex(idx)}
-                          className="focus-ring inline-flex min-w-7 min-h-7 items-center justify-center rounded-full cursor-pointer"
+                          className="focus-ring inline-flex min-w-7 min-h-7 items-center justify-center rounded-full cursor-pointer shrink-0"
                         >
                           <span
                             aria-hidden="true"
-                            className={`h-2 rounded-full transition-all duration-300 ${isSelected
-                              ? 'w-5 bg-text-primary'
-                              : 'w-2 bg-border-muted hover:bg-text-ghost'
+                            className={`rounded-full transition-all duration-300 ${isSelected
+                              ? 'w-5 h-2 bg-text-primary'
+                              : isTrimmedEdge
+                                ? 'w-1.5 h-1.5 bg-border-muted opacity-60 hover:opacity-100 hover:bg-text-ghost'
+                                : 'w-2 h-2 bg-border-muted hover:bg-text-ghost'
                               }`}
                           />
                         </button>
@@ -267,7 +288,7 @@ export default function ProjectsSection() {
                     type="button"
                     onClick={handleMobileNext}
                     aria-label="Next project"
-                    className="btn-press w-9 h-9 rounded-full border border-border-muted bg-bg-card text-text-secondary hover:text-text-primary hover:border-text-primary flex items-center justify-center shrink-0 transition-all cursor-pointer"
+                    className="focus-ring btn-press w-11 h-11 rounded-full border border-border-muted bg-bg-card text-text-secondary hover:text-text-primary hover:border-text-primary flex items-center justify-center shrink-0 transition-all cursor-pointer"
                   >
                     <ChevronRight size={16} />
                   </button>

@@ -53,7 +53,7 @@ export default function ContactCopyButton() {
       type="button"
       onClick={handleCopy}
       aria-label={copied ? 'Email copied' : `Copy ${EMAIL}`}
-      className="focus-ring inline-flex h-11 max-w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-foreground px-4 sm:px-5 text-sm font-medium text-background shadow-sm transition-opacity duration-300 hover:opacity-90 whitespace-nowrap"
+      className="focus-ring inline-flex h-11 w-full sm:w-auto max-w-full min-w-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-foreground px-3.5 sm:px-5 text-sm font-medium text-background shadow-sm transition-opacity duration-300 hover:opacity-90"
     >
       <span className="relative inline-flex h-4 w-4 shrink-0 items-center justify-center">
         <AnimatePresence initial={false} mode="wait">
@@ -82,7 +82,7 @@ export default function ContactCopyButton() {
           )}
         </AnimatePresence>
       </span>
-      <span aria-live="polite" className="font-mono text-xs sm:text-[13px]">
+      <span aria-live="polite" className="min-w-0 truncate font-mono text-[11px] min-[380px]:text-xs sm:text-[13px]">
         {copied ? 'Email copied' : EMAIL}
       </span>
     </button>

@@ -8,6 +8,25 @@ const EASE = [0.22, 1, 0.36, 1];
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+function CaseStudyList({ title, items }) {
+  if (!items?.length) return null;
+  return (
+    <div>
+      <h4 className="text-[11px] font-mono uppercase tracking-[0.18em] text-text-ghost mb-2.5">
+        {title}
+      </h4>
+      <ul className="space-y-2.5">
+        {items.map((item) => (
+          <li key={item} className="flex items-start gap-2.5 text-sm text-text-muted leading-relaxed">
+            <span className="w-1.5 h-1.5 rounded-full bg-text-ghost mt-2 shrink-0" aria-hidden="true" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /**
  * Accessible project case study overlay:
  * single scrollable dialog (<640px full-screen 100dvh sheet), sticky header/footer,
@@ -15,7 +34,6 @@ const FOCUSABLE_SELECTOR =
  */
 export default function ProjectCaseStudyModal({ project, onClose }) {
   const panelRef = useRef(null);
-  const closeBtnRef = useRef(null);
   const previousFocusRef = useRef(null);
   const wasOpenRef = useRef(false);
 
@@ -54,7 +72,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
     }
 
     const focusTimer = requestAnimationFrame(() => {
-      closeBtnRef.current?.focus();
+      panelRef.current?.focus({ preventScroll: true });
     });
 
     const handleKeyDown = (e) => {
@@ -75,13 +93,17 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
 
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
+      const onPanel = document.activeElement === panelRef.current;
 
       if (e.shiftKey) {
-        if (document.activeElement === first || !panelRef.current.contains(document.activeElement)) {
+        if (onPanel || document.activeElement === first || !panelRef.current.contains(document.activeElement)) {
           e.preventDefault();
           last.focus();
         }
-      } else if (document.activeElement === last || !panelRef.current.contains(document.activeElement)) {
+      } else if (onPanel || !panelRef.current.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      } else if (document.activeElement === last) {
         e.preventDefault();
         first.focus();
       }
@@ -117,6 +139,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
           <m.div
             key={project.id}
             ref={panelRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby="case-study-title"
@@ -125,7 +148,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full h-[100dvh] sm:h-auto max-h-[100dvh] sm:max-h-[90vh] sm:max-w-[880px] flex flex-col overflow-hidden rounded-none sm:rounded-[2rem] border-0 sm:border sm:border-border-primary bg-background text-left shadow-2xl"
+            className="w-full h-[100dvh] sm:h-auto max-h-[100dvh] sm:max-h-[90vh] sm:max-w-[880px] flex flex-col overflow-hidden rounded-none sm:rounded-[2rem] border-0 sm:border sm:border-border-primary bg-background text-left shadow-2xl outline-none"
           >
             {/* Sticky Header */}
             <header className="shrink-0 flex items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-border-primary bg-background">
@@ -135,14 +158,13 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                 </span>
                 <h3
                   id="case-study-title"
-                  className="font-serif text-xl sm:text-2xl font-medium text-foreground tracking-tight leading-snug truncate mt-0.5"
+                  className="font-serif text-xl sm:text-2xl font-medium text-foreground tracking-tight leading-snug line-clamp-2 sm:truncate mt-0.5"
                 >
                   {project.title}
                 </h3>
               </div>
 
               <button
-                ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close case study"
@@ -155,14 +177,14 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
             {/* Scrollable Body */}
             <div
               data-lenis-prevent
-              className="flex-1 min-h-0 overflow-y-auto overscroll-contain modal-scrollbar px-5 sm:px-8 py-5 sm:py-6 space-y-6"
+              className="flex-1 min-h-0 overflow-y-auto overscroll-contain modal-scrollbar px-5 sm:px-8 py-5 sm:py-6 space-y-6 outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-border-secondary"
             >
               <p className="text-sm sm:text-base text-text-dim leading-relaxed font-normal">
-                {project.summary || project.description}
+                {project.problem || project.summary || project.description}
               </p>
 
               {/* Visual: Screenshot or Dotted Flow Fallback */}
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border-primary bg-foreground/[0.03]">
+              <div className="aspect-[16/10] w-full sm:max-w-[576px] sm:mx-auto overflow-hidden rounded-2xl border border-border-primary bg-foreground/[0.03]">
                 {project.image ? (
                   <img
                     src={project.image}
@@ -209,22 +231,12 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                 </div>
               )}
 
-              {/* Highlights */}
-              {project.highlights?.length > 0 && (
-                <div>
-                  <h4 className="text-[11px] font-mono uppercase tracking-[0.18em] text-text-ghost mb-2.5">
-                    Highlights
-                  </h4>
-                  <ul className="space-y-2.5">
-                    {project.highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-text-muted leading-relaxed">
-                        <span className="w-1.5 h-1.5 rounded-full bg-text-ghost mt-2 shrink-0" aria-hidden="true" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              <CaseStudyList
+                title={project.engineering?.length > 0 ? 'Key Features' : 'Highlights'}
+                items={project.highlights}
+              />
+              <CaseStudyList title="Engineering Decisions" items={project.engineering} />
+              <CaseStudyList title="Outcomes" items={project.outcomes} />
 
               {/* Complete Tech Stack */}
               {project.tech?.length > 0 && (

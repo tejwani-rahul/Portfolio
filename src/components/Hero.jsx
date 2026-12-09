@@ -58,11 +58,11 @@ export default function Hero() {
           </p>
 
           {/* Action Row: Primary Contact, Secondary View Work, Tertiary Resume link */}
-          <div className="hero-action-row mt-2 flex flex-wrap items-center gap-3 w-full">
+          <div className="hero-action-row mt-2 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full">
             <a
               href="#contact"
               onClick={scrollToContact}
-              className="focus-ring h-11 px-5 rounded-xl bg-foreground text-sm font-medium text-background hover:opacity-90 transition-opacity duration-300 inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
+              className="focus-ring col-span-2 sm:col-span-1 h-11 px-5 rounded-xl bg-foreground text-sm font-medium text-background hover:opacity-90 transition-opacity duration-300 inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
             >
               <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Contact</span>
@@ -71,7 +71,7 @@ export default function Hero() {
             <a
               href="#projects"
               onClick={scrollToProjects}
-              className="focus-ring group h-11 px-5 rounded-xl border border-border-primary bg-background text-sm font-medium text-foreground hover:bg-muted hover:border-border-secondary transition-colors duration-300 inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-xs"
+              className="focus-ring group h-11 px-4 sm:px-5 rounded-xl border border-border-primary bg-background text-sm font-medium text-foreground hover:bg-muted hover:border-border-secondary transition-colors duration-300 inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-xs"
             >
               View Work <ArrowRight size={15} className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
@@ -81,7 +81,7 @@ export default function Hero() {
               download="Rahul_Raja_Resume.pdf"
               aria-label="Download Resume"
               title="Download Resume"
-              className="focus-ring group h-11 px-3.5 rounded-xl text-sm font-medium text-text-dim hover:text-foreground hover:bg-foreground/[0.05] transition-colors duration-300 inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+              className="focus-ring group h-11 px-4 rounded-xl border border-border-primary bg-muted text-sm font-medium text-foreground hover:bg-foreground/[0.08] hover:border-border-secondary transition-colors duration-300 inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
             >
               <FileDown size={15} className="shrink-0 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
               <span>Resume</span>

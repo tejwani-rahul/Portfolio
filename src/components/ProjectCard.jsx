@@ -65,20 +65,20 @@ export default function ProjectCard({ project, onOpenCaseStudy }) {
         )}
       </div>
 
-      {/* Footer row: links sit above stretched card overlay (z-10) */}
+      {/* Footer row: clickable links sit above stretched card overlay (z-10) */}
       <div className="mt-auto flex items-center justify-between gap-3 px-1 pt-2 pb-1 text-xs tracking-tight text-text-ghost">
         <span>
           {categoryLabel}
           {project.status ? ` \u00B7 ${project.status}` : ''}
         </span>
 
-        <div className="relative z-10 flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {project.repoUrl ? (
             <a
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="focus-ring inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-text-ghost hover:text-foreground transition-colors"
+              className="focus-ring relative z-10 inline-flex min-h-8 items-center gap-1 rounded-lg px-2 py-1 -my-1 text-text-ghost hover:text-foreground transition-colors"
             >
               Code <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
@@ -93,7 +93,7 @@ export default function ProjectCard({ project, onOpenCaseStudy }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="focus-ring inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-foreground font-medium hover:text-text-dim transition-colors"
+              className="focus-ring relative z-10 inline-flex min-h-8 items-center gap-1 rounded-lg px-2 py-1 -my-1 text-foreground font-medium hover:text-text-dim transition-colors"
             >
               Live <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
