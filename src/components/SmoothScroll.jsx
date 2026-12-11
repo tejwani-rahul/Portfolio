@@ -18,6 +18,8 @@ export default function SmoothScroll({ children }) {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
     let rafId = 0;
+    let idleId = 0;
+    let idleTimer = 0;
     let cancelled = false;
 
     const destroyLenis = () => {
@@ -44,17 +46,46 @@ export default function SmoothScroll({ children }) {
       rafId = requestAnimationFrame(raf);
     };
 
-    initLenis();
+    const cancelScheduledInit = () => {
+      if (idleId && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+        idleId = 0;
+      }
+      if (idleTimer) {
+        window.clearTimeout(idleTimer);
+        idleTimer = 0;
+      }
+    };
+
+    const scheduleInit = () => {
+      if (motionQuery.matches || !pointerQuery.matches || lenisRef.current) return;
+
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(() => {
+          idleId = 0;
+          initLenis();
+        }, { timeout: 1500 });
+      } else {
+        idleTimer = window.setTimeout(() => {
+          idleTimer = 0;
+          initLenis();
+        }, 500);
+      }
+    };
+
+    scheduleInit();
 
     const syncMode = () => {
+      cancelScheduledInit();
       if (motionQuery.matches || !pointerQuery.matches) destroyLenis();
-      else initLenis();
+      else scheduleInit();
     };
     motionQuery.addEventListener('change', syncMode);
     pointerQuery.addEventListener('change', syncMode);
 
     return () => {
       cancelled = true;
+      cancelScheduledInit();
       motionQuery.removeEventListener('change', syncMode);
       pointerQuery.removeEventListener('change', syncMode);
       destroyLenis();

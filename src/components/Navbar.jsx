@@ -133,48 +133,54 @@ export default function Navbar() {
     });
   };
 
-  // Deterministic scrollspy synced with IntersectionObserver + scroll position
+  // Keep the active section synchronized without measuring layout on every scroll.
   useEffect(() => {
-    const sections = ['home', 'projects', 'experience', 'about', 'contact'];
+    const sectionIds = ['home', 'projects', 'experience', 'about', 'contact'];
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const intersectingSections = new Set();
 
-    const syncActiveSection = () => {
-      if (window.scrollY < 48) {
-        setActiveSection('home');
-        return;
-      }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-        setActiveSection('contact');
-        return;
-      }
-      const thresholdY = window.innerHeight * 0.35;
-      let current = 'home';
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= thresholdY) {
-          current = id;
+    let observer;
+    const observeSections = () => {
+      observer?.disconnect();
+      intersectingSections.clear();
+      const viewportHeight = Math.max(1, window.innerHeight);
+      const triggerHeight = Math.min(120, viewportHeight);
+      const triggerTop = Math.max(0, Math.round(viewportHeight * 0.35 - triggerHeight / 2));
+      const triggerBottom = Math.max(0, viewportHeight - triggerTop - triggerHeight);
+
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) intersectingSections.add(entry.target.id);
+          else intersectingSections.delete(entry.target.id);
+        });
+
+        if (window.scrollY < 48) {
+          setActiveSection('home');
+          return;
         }
-      }
-      setActiveSection(current);
+
+        let currentSection = null;
+        sectionIds.forEach((id) => {
+          if (intersectingSections.has(id)) currentSection = id;
+        });
+        if (currentSection) setActiveSection(currentSection);
+      }, {
+        root: null,
+        rootMargin: `-${triggerTop}px 0px -${triggerBottom}px 0px`,
+        threshold: 0,
+      });
+
+      sections.forEach((section) => observer.observe(section));
     };
 
-    const observer = new IntersectionObserver(syncActiveSection, {
-      root: null,
-      rootMargin: '-25% 0px -55% 0px',
-      threshold: 0,
-    });
-    sections.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-
-    syncActiveSection();
-    window.addEventListener('scroll', syncActiveSection, { passive: true });
-    window.addEventListener('resize', syncActiveSection, { passive: true });
+    observeSections();
+    window.addEventListener('resize', observeSections, { passive: true });
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', syncActiveSection);
-      window.removeEventListener('resize', syncActiveSection);
+      observer?.disconnect();
+      window.removeEventListener('resize', observeSections);
     };
   }, []);
 

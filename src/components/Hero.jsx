@@ -95,9 +95,9 @@ export default function Hero() {
             <div className="relative h-full w-full overflow-hidden rounded-[1.6rem] bg-bg-deep">
               <img
                 src="/assets/images/profile.webp"
-                alt="Rahul Raja Tejwani"
-                width="563"
-                height="572"
+                alt="Rahul Raja"
+                width="520"
+                height="528"
                 decoding="async"
                 fetchPriority="high"
                 className="w-full h-full object-cover object-center transform group-hover:scale-[1.03] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] select-none"
