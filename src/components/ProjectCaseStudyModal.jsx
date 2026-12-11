@@ -188,7 +188,9 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                 {project.image ? (
                   <img
                     src={project.image}
-                    alt={`${project.title} showcase`}
+                    alt={`${project.title} project preview`}
+                    width={project.imageWidth}
+                    height={project.imageHeight}
                     className={`w-full h-full object-cover ${project.imagePosition || 'object-center'}`}
                   />
                 ) : (
@@ -276,7 +278,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                     rel="noopener noreferrer"
                     className="focus-ring btn-press inline-flex h-11 items-center gap-2 px-4 rounded-xl border border-border-primary bg-background text-sm font-medium text-foreground hover:bg-foreground/5 hover:border-border-secondary transition-colors"
                   >
-                    <img src="/icons/github.svg" alt="" aria-hidden="true" className="w-4 h-4 object-contain dark:invert" />
+                    <img src="/icons/github.svg" alt="" aria-hidden="true" width="16" height="16" className="w-4 h-4 object-contain dark:invert" />
                     Source Code <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 ) : !project.liveUrl ? (

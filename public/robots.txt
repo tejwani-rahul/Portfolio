@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rahulraja.vercel.app/sitemap.xml
+Sitemap: https://rahulraja.dev/sitemap.xml

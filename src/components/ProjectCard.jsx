@@ -22,7 +22,9 @@ export default function ProjectCard({ project, onOpenCaseStudy }) {
         {project.image && (
           <img
             src={project.image}
-            alt={`${project.title} preview`}
+            alt={`${project.title} project preview`}
+            width={project.imageWidth}
+            height={project.imageHeight}
             decoding="async"
             loading="lazy"
             className={`w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] select-none group-hover:scale-[1.06] ${project.imagePosition || 'object-center'}`}

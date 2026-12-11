@@ -97,7 +97,7 @@ export default function Hero() {
                 src="/assets/images/profile.webp"
                 alt="Rahul Raja Tejwani"
                 width="563"
-                height="563"
+                height="572"
                 decoding="async"
                 fetchPriority="high"
                 className="w-full h-full object-cover object-center transform group-hover:scale-[1.03] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] select-none"

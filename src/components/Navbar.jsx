@@ -13,13 +13,12 @@ const NAV_ITEMS = [
 ];
 
 export default function Navbar() {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('portfolio-theme') || 'light';
-  });
+  const [theme, setTheme] = useState('light');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [pillRect, setPillRect] = useState(null);
 
+  const themeInitializedRef = useRef(false);
   const headerRef = useRef(null);
   const menuBtnRef = useRef(null);
   const listRef = useRef(null);
@@ -29,6 +28,18 @@ export default function Navbar() {
   const { scrollTo } = useSmoothScroll();
 
   useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const storedTheme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
+      themeInitializedRef.current = true;
+      localStorage.setItem('portfolio-theme', storedTheme);
+      setTheme(storedTheme);
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    if (!themeInitializedRef.current) return;
     const html = document.documentElement;
     if (theme === 'dark') {
       html.classList.add('dark');

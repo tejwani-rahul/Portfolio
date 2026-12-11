@@ -27,8 +27,8 @@ const INITIAL_PROJECT_COUNT = 4;
 export default function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [mobileIndex, setMobileIndex] = useState(0);
-  const [selectedProject, setSelectedProject] = useState(() => getProjectFromUrl());
-  const [modalLoaded, setModalLoaded] = useState(() => Boolean(getProjectFromUrl()));
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [modalLoaded, setModalLoaded] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const [isCollapsing, setIsCollapsing] = useState(false);
@@ -38,6 +38,18 @@ export default function ProjectsSection() {
   const collapseTimeoutRef = useRef(null);
   const touchStartX = useRef(null);
   const pushedHistoryRef = useRef(false);
+
+  useEffect(() => {
+    const project = getProjectFromUrl();
+    if (!project) return undefined;
+
+    const frame = requestAnimationFrame(() => {
+      setModalLoaded(true);
+      setSelectedProject(project);
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const handleOpenCaseStudy = useCallback((project) => {
     setModalLoaded(true);

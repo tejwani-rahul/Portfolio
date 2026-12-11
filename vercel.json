@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.rahulraja.dev" }],
+      "destination": "https://rahulraja.dev/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "rahulraja.vercel.app" }],
+      "destination": "https://rahulraja.dev/:path*",
+      "permanent": true
+    }
+  ]
+}

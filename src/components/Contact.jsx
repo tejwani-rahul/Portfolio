@@ -81,7 +81,7 @@ export default function Contact() {
                     title="LinkedIn (Rahul Raja Tejwani)"
                     className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-primary bg-background hover:bg-muted hover:border-border-secondary transition-colors duration-200"
                   >
-                    <img src="/icons/linkedin.svg" alt="" aria-hidden="true" className="h-4 w-4 object-contain" />
+                    <img src="/icons/linkedin.svg" alt="" aria-hidden="true" width="16" height="16" className="h-4 w-4 object-contain" />
                   </a>
                   <a
                     href="https://github.com/tejwani-rahul"
@@ -91,7 +91,7 @@ export default function Contact() {
                     title="GitHub (@tejwani-rahul)"
                     className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-primary bg-background hover:bg-muted hover:border-border-secondary transition-colors duration-200"
                   >
-                    <img src="/icons/github.svg" alt="" aria-hidden="true" className="h-4 w-4 object-contain dark:invert" />
+                    <img src="/icons/github.svg" alt="" aria-hidden="true" width="16" height="16" className="h-4 w-4 object-contain dark:invert" />
                   </a>
                 </div>
 

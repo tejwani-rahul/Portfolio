@@ -3,41 +3,109 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Rahul Raja" />
+  <meta name="description"
+    content="Rahul Raja is a full stack developer and AI engineer building web applications and AI systems with React, Next.js, Node.js, Python, LLMs, retrieval-augmented generation, and AI agents." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#ffffff" />
 
-  <title>Rahul Raja — Full Stack Developer &amp; AI/ML Engineer</title>
-  <meta name="author" content="Rahul Raja Tejwani" />
-  <!-- Canonical & Social Sharing (Open Graph + Twitter) -->
-  <link rel="canonical" href="https://rahulraja.vercel.app/" />
+  <title>Rahul Raja | Full Stack Developer &amp; AI Engineer</title>
+  <link rel="canonical" href="https://rahulraja.dev/" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://rahulraja.vercel.app/" />
-  <meta property="og:title" content="Rahul Raja Tejwani — Full Stack Developer &amp; AI/ML Engineer" />
+  <meta property="og:site_name" content="Rahul Raja" />
+  <meta property="og:url" content="https://rahulraja.dev/" />
+  <meta property="og:title" content="Rahul Raja | Full Stack Developer &amp; AI Engineer" />
   <meta property="og:description"
-    content="Portfolio of Rahul Raja Tejwani — Full Stack Developer &amp; AI/ML Engineer building web apps, custom PyTorch models, multi-agent RAG systems, and AI automations." />
-  <meta property="og:image" content="https://rahulraja.vercel.app/og.png" />
+    content="Rahul Raja is a full stack developer and AI engineer building web applications and AI systems with React, Next.js, Node.js, Python, LLMs, retrieval-augmented generation, and AI agents." />
+  <meta property="og:image" content="https://rahulraja.dev/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Rahul Raja — Full Stack Developer &amp; AI Engineer" />
+
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Rahul Raja Tejwani — Full Stack Developer &amp; AI/ML Engineer" />
+  <meta name="twitter:title" content="Rahul Raja | Full Stack Developer &amp; AI Engineer" />
   <meta name="twitter:description"
-    content="Portfolio of Rahul Raja Tejwani — Full Stack Developer &amp; AI/ML Engineer building web apps, custom PyTorch models, multi-agent RAG systems, and AI automations." />
-  <meta name="twitter:image" content="https://rahulraja.vercel.app/og.png" />
+    content="Rahul Raja is a full stack developer and AI engineer building web applications and AI systems with React, Next.js, Node.js, Python, LLMs, retrieval-augmented generation, and AI agents." />
+  <meta name="twitter:image" content="https://rahulraja.dev/og-image.png" />
+  <meta name="twitter:image:alt" content="Rahul Raja — Full Stack Developer &amp; AI Engineer" />
 
-  <meta name="description"
-    content="Portfolio of Rahul Raja Tejwani — Full Stack Developer &amp; AI/ML Engineer building web apps, custom PyTorch models, multi-agent RAG systems, and AI automations.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://rahulraja.dev/#person",
+          "name": "Rahul Raja",
+          "url": "https://rahulraja.dev/",
+          "image": "https://rahulraja.dev/assets/images/profile.webp",
+          "jobTitle": "Full Stack Developer and AI Engineer",
+          "description": "Full stack developer and AI engineer focused on web applications, machine learning, LLM applications, retrieval-augmented generation, and AI agents.",
+          "sameAs": [
+            "https://github.com/tejwani-rahul",
+            "https://linkedin.com/in/rahultejwani"
+          ],
+          "knowsAbout": [
+            "Full Stack Development",
+            "Software Development",
+            "React",
+            "Next.js",
+            "Node.js",
+            "Express",
+            "Python",
+            "Artificial Intelligence",
+            "Machine Learning",
+            "LLM Applications",
+            "Retrieval-Augmented Generation",
+            "AI Agents"
+          ],
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Sukkur IBA University"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://rahulraja.dev/#website",
+          "url": "https://rahulraja.dev/",
+          "name": "Rahul Raja",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://rahulraja.dev/#person"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://rahulraja.dev/#webpage",
+          "url": "https://rahulraja.dev/",
+          "name": "Rahul Raja | Full Stack Developer & AI Engineer",
+          "description": "Rahul Raja is a full stack developer and AI engineer building web applications and AI systems with React, Next.js, Node.js, Python, LLMs, retrieval-augmented generation, and AI agents.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://rahulraja.dev/#website"
+          },
+          "about": {
+            "@id": "https://rahulraja.dev/#person"
+          },
+          "mainEntity": {
+            "@id": "https://rahulraja.dev/#person"
+          }
+        }
+      ]
+    }
+  </script>
 
-
-  <!-- LCP image preload: browser discovers profile image before React runs -->
-  <link rel="preload" as="image" href="/assets/images/profile.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/images/profile.webp" fetchpriority="high" />
   <script>
     (function () {
       const theme = localStorage.getItem('portfolio-theme') || 'light';
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+      document.documentElement.classList.toggle('dark', theme === 'dark');
     })();
   </script>
 </head>
